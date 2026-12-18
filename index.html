@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff7e9">
+<title>Sun Solutions | Home energy planner</title>
+<style>
+:root{--ink:#30241b;--muted:#69594b;--paper:#fffaf1;--white:#fffdf8;--line:#e8d9c3;--sun:#f5af35;--orange:#b94c23;--deep:#803719;--peach:#fce5c6;--green:#396a50;--shadow:0 15px 40px #6c402313}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button,a,input,select{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a94720}button{cursor:pointer}a{color:var(--deep)}[hidden]{display:none!important}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#fffaf1f2;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-weight:790;font-size:1.42rem;letter-spacing:-.055em;white-space:nowrap}.brand svg{width:43px;height:43px;flex:none}.links{display:flex;gap:24px;align-items:center}.links a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:650}.links a:hover{color:var(--orange)}.tag,.eyebrow{font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}.tag{color:var(--deep);background:#fae7c9;border:1px solid #edd2a7;border-radius:30px;padding:6px 12px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;overflow:hidden;margin:25px auto 28px;min-height:310px;background:linear-gradient(115deg,#ffedcf,#fbd8a7);border:1px solid #ebc999;border-radius:25px;position:relative}.hero-copy{padding:36px 12px 38px 40px;position:relative;z-index:1}.eyebrow{color:var(--deep)}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15}h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.055em;font-size:clamp(2.5rem,5.4vw,4.7rem);margin:10px 0 14px;max-width:670px}.hero p{color:#62482f;max-width:510px;font-size:1.07rem}.hero-art{height:100%;min-height:310px;display:flex;align-items:end}.hero-art svg{display:block;width:100%;height:auto;max-height:370px;overflow:visible}
+.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:22px;align-items:start}.panel,.side,.section-card,.metric{background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.panel{padding:clamp(20px,3.4vw,36px)}.side{padding:24px;box-shadow:none}.side h2,.section-card h2{font-family:Georgia,serif;font-size:1.8rem;font-weight:500;letter-spacing:-.035em}.muted{color:var(--muted)}.lead{margin:7px 0 20px;color:var(--muted)}.steps{display:flex;align-items:center;gap:10px;margin-bottom:26px}.step{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--muted)}.step b{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:#f7efe2}.step.current{color:var(--deep)}.step.current b,.step.done b{background:var(--orange);color:white;border-color:var(--orange)}.connector{height:1px;flex:1;max-width:65px;background:var(--line)}h2{font-size:1.7rem;letter-spacing:-.035em}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.field{display:flex;flex-direction:column;gap:6px;font-size:.92rem;font-weight:650}.field small,.hint{font-size:.79rem;font-weight:400;color:var(--muted)}input,select{width:100%;min-width:0;background:#fffdf8;color:var(--ink);border:1px solid #d8c5a9;border-radius:10px;padding:11px 12px;min-height:46px}input::placeholder{color:#827261}.full{grid-column:1/-1}.check{display:flex;align-items:center;gap:9px;font-size:.92rem;font-weight:600}.check input{width:18px;height:18px;min-height:0;accent-color:var(--orange)}.divider{border:0;border-top:1px solid var(--line);margin:20px 0}.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}.primary,.secondary{border-radius:11px;padding:12px 18px;font-weight:730;border:1px solid transparent;min-height:46px}.primary{background:var(--orange);color:white;box-shadow:0 5px 12px #b94c232c}.primary:hover{background:var(--deep)}.secondary{background:#faecd8;border-color:#e9d3b2;color:var(--deep)}.secondary:hover{background:#f4ddbc}.inline{display:flex;align-items:end;gap:9px}.inline .field{flex:1}.error{color:#a32f20;font-size:.9rem;margin-top:8px}.choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.choices button{font-size:.86rem;padding:7px 10px;border:1px solid var(--line);background:#fff3df;border-radius:8px;color:var(--deep)}
+.feature{display:flex;gap:13px;padding:16px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0;padding-bottom:0}.icon{width:39px;height:39px;flex:none;display:grid;place-items:center;border-radius:12px;background:#fbe3bd;color:var(--deep)}.icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.feature b{display:block}.feature p{font-size:.88rem;color:var(--muted);margin-top:3px}.side-note{font-size:.8rem;color:var(--muted);margin-top:18px;background:#f7f0e3;border-radius:10px;padding:12px}
+#builder{scroll-margin-top:90px}.loading{text-align:center;padding:38px 18px}.orbit{width:210px;height:210px;margin:0 auto 22px;position:relative;display:grid;place-items:center}.orbit svg{width:100%;height:100%}.spin{transform-origin:105px 105px;animation:spin 7s linear infinite}.pulse{transform-origin:105px 105px;animation:pulse 1.8s ease-in-out infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(.93);opacity:.75}}.loading h2{font-family:Georgia,serif;font-size:2.2rem;font-weight:500}.loading p{color:var(--muted);margin:10px auto;max-width:400px}.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.result-head h2{font-family:Georgia,serif;font-size:2rem;font-weight:500}.total{background:linear-gradient(125deg,#fbd79f,#ffedcd);border:1px solid #ebc692;border-radius:16px;padding:20px;margin:18px 0}.amount{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.1;font-weight:800;letter-spacing:-.06em;color:var(--deep)}.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{padding:16px;box-shadow:none;border-radius:13px}.metric strong{font-size:1.45rem;display:block;margin:4px 0}.bar{height:12px;border-radius:12px;background:#eee1cd;overflow:hidden;margin:5px 0 10px}.bar i{display:block;height:100%;border-radius:12px;background:var(--orange)}.row{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}.notice{padding:12px 14px;border-radius:10px;background:#f8ecd7;color:#65482c;font-size:.88rem;margin:12px 0}.section-card{margin:24px auto;padding:clamp(20px,3.4vw,34px);box-shadow:none}.section-card>p{color:var(--muted);margin:8px 0 14px}.method-grid,.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.mini{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fff8ec}.mini b{display:block;margin-bottom:5px}.mini p,.mini a{font-size:.9rem}.mini p{color:var(--muted)}.working{padding-left:22px;color:var(--muted)}.working li{margin:8px 0}.source-grid a{font-weight:700}.footer{border-top:1px solid var(--line);margin-top:32px;padding:22px 0;color:var(--muted);font-size:.85rem}.footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.side{box-shadow:none}.hero{grid-template-columns:1fr .75fr}.hero-copy{padding:26px 0 26px 24px}.hero-art{min-height:230px}.method-grid,.source-grid{grid-template-columns:1fr 1fr}.links{gap:12px}.nav{min-height:66px}.nav .tag{display:none}}
+@media(max-width:600px){.wrap{width:calc(100% - 28px)}.nav{flex-wrap:wrap;gap:4px;padding:10px 0}.brand{font-size:1.2rem}.brand svg{width:34px;height:34px}.links{width:100%;justify-content:space-between;gap:6px}.links a{font-size:.8rem}.hero{grid-template-columns:1fr;margin:14px auto 18px}.hero-copy{padding:23px 22px 0}.hero-art{min-height:0;height:155px;justify-content:end}.hero-art svg{height:180px;width:auto;max-width:100%}.fields,.method-grid,.source-grid{grid-template-columns:1fr}.inline{align-items:stretch;flex-direction:column}.inline button{align-self:start}.actions{flex-wrap:wrap}.step{font-size:.78rem}.connector{max-width:24px}.metric-grid{grid-template-columns:1fr 1fr}.panel{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+@media print{header,.hero,.side,.actions,.links,.footer,#method,#sources{display:none!important}.workspace{display:block}.panel,.metric,.total{box-shadow:none}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#builder" aria-label="Sun Solutions home">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#f8c36a"/><g stroke="#a6421d" stroke-width="2.3" stroke-linecap="round"><path d="M24 5v5m0 28v5M5 24h5m28 0h5M10 10l4 4m20 20 4 4M10 38l4-4m20-20 4-4"/></g><circle cx="24" cy="24" r="10" fill="#a6421d"/><path d="M16 27q8-8 16 0" fill="none" stroke="#ffe6b7" stroke-width="2"/></svg>
+Sun Solutions</a>
+<nav class="links" aria-label="Main navigation"><a href="#builder">Forecast builder</a><a href="#method">Our method</a><a href="#sources">Data sources</a></nav>
+<span class="tag">Home energy planner</span>
+</div>
+</header>
+<noscript><p style="padding:16px;background:#fce5c6">Sun Solutions needs JavaScript to calculate forecasts. Enable JavaScript in your browser and reload this page.</p></noscript>
+<main class="wrap">
+<section class="hero" aria-labelledby="heroTitle">
+<div class="hero-copy"><div class="eyebrow">Sun Solutions · Home energy</div><h1 id="heroTitle">A brighter view of your energy.</h1><p>Turn your home details and latest bill into a personalised forecast for next month.</p></div>
+<div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffe8bd"/><stop offset="1" stop-color="#f3a65a"/></linearGradient><pattern id="tile" width="12" height="9" patternUnits="userSpaceOnUse"><rect width="12" height="9" fill="#665047"/><path d="M0 0h12v9H0z" fill="none" stroke="#c7a587" stroke-width="1"/></pattern></defs>
+<circle cx="315" cy="103" r="78" fill="#f5ad42" opacity=".19"/><circle cx="315" cy="103" r="62" fill="#f5ad42" opacity=".3"/><circle cx="315" cy="103" r="47" fill="#f7a431"/>
+<g stroke="#d98228" stroke-width="2.5" stroke-linecap="round" opacity=".8"><path d="M315 30v-9m0 164v-9m-73-73h-9m164 0h-9m-125-52-7-7m104 111-7-7m-90 7 7-7m90-90 7-7"/></g>
+<g fill="#fff0d4" opacity=".85"><path d="M38 79q7-14 20-9 8-22 28-8 13-3 20 11 14-1 19 8z"/><path d="M408 48q6-11 17-8 9-15 20-5 12-2 17 10 10-1 14 6z"/></g>
+<path d="M0 211Q71 155 139 190T274 173Q345 126 405 162T500 148V320H0z" fill="#df9c61"/>
+<path d="M0 237q72-45 152-21t160-18q78-37 188 8v114H0z" fill="#c87947"/>
+<path d="M0 269q103-44 202-18t173-18q65-20 125 4v83H0z" fill="#a8633c"/>
+<path d="M0 291q104-32 194-13t170-8q72-19 136 3v47H0z" fill="#835336"/>
+<g stroke="#77432c" stroke-width="2" stroke-linejoin="round"><path d="M120 206l66-52 76 52v67H120z" fill="#f8d49b"/><path d="M186 154l76 52v67h-76z" fill="#dc9b5b"/><path d="M107 207l77-66 87 62-10 9-77-54-67 59z" fill="#995132"/><path d="M126 208l59-49 67 48" fill="none"/><path d="M138 221h22v25h-22z" fill="#715141"/><path d="M149 221v25m-11-13h22" stroke="#f9cf91"/><path d="M200 228h19v45h-19z" fill="#79472f"/><path d="M231 222h18v22h-18z" fill="#755641"/><path d="M228 169v-23h12v31" fill="#a45e38"/>
+<path d="M280 219l57-43 64 43v49H280z" fill="#f6c786"/><path d="M337 176l64 43v49h-64z" fill="#d98e50"/><path d="M270 218l65-54 76 53-9 8-67-45-57 46z" fill="#914c31"/><path d="M294 229h18v20h-18z" fill="#765340"/><path d="M350 234h16v34h-16z" fill="#75462e"/></g>
+<path d="M190 158l56 40 16-8-53-39z" fill="url(#tile)" stroke="#553c30" stroke-width="2"/>
+<g fill="#735337"><path d="M65 255l8-39 10 39z"/><path d="M77 260l9-50 12 50z"/><path d="M433 251l10-50 12 50z"/><path d="M450 256l9-39 10 39z"/></g>
+<path d="M165 320q36-30 78-38t62-15" fill="none" stroke="#e5ae73" stroke-width="9" opacity=".7"/>
+</svg></div>
+</section>
+<div id="builder" class="workspace">
+<section class="panel" aria-label="Forecast builder">
+<div id="formView">
+<div class="steps" aria-label="Form progress"><span id="stepOne" class="step current"><b>1</b> Home</span><span class="connector"></span><span id="stepTwo" class="step"><b>2</b> Bill &amp; tariff</span></div>
+<form id="energyForm">
+<section id="homeStep">
+<h2>Your home</h2><p class="lead">Start with the details that shape your heating demand.</p>
+<div class="inline"><label class="field">Town or city<input id="town" list="towns" placeholder="e.g. Manchester" autocomplete="address-level2" required></label><button class="secondary" type="button" id="findTown">Find town</button></div>
+<datalist id="towns"></datalist><div id="townChoices" class="choices"></div><p id="townStatus" class="hint" aria-live="polite">Choose a UK town or search for another location.</p>
+<div class="fields">
+<label class="field">Floor area (m²)<input id="area" type="number" min="1" max="10000" step="any" placeholder="e.g. 90" required></label>
+<label class="field">Insulation<select id="insulation" required><option value="">Select level</option><option value="good">Good</option><option value="average">Average</option><option value="poor">Poor</option></select></label>
+<label class="field">Heating system<select id="heating" required><option value="">Select system</option><option value="gas">Gas boiler</option><option value="electric">Electric resistance</option><option value="heatpump">Heat pump</option><option value="none">No space heating</option></select></label>
+<label class="field">Thermostat (°C)<input id="thermostat" type="number" min="5" max="30" step=".5" value="20" required></label>
+<label class="field">Heating hours per day<input id="hours" type="number" min="0" max="24" step=".5" value="8" required></label>
+</div>
+<label class="check"><input id="gasConnected" type="checkbox"> My home has a gas supply</label>
+<div class="actions"><span class="hint">Next, add your latest bill.</span><button class="primary" type="button" id="next">Continue →</button></div>
+</section>
+<section id="billStep" hidden>
+<h2>Bill &amp; tariff</h2><p class="lead">Use one completed billing period. Enter rates in pence and usage in kWh.</p>
+<div class="fields">
+<label class="field">Bill start<input id="start" type="date" required></label>
+<label class="field">Bill end (inclusive)<input id="end" type="date" required></label>
+<label class="field">Electricity usage (kWh)<input id="eUse" type="number" min="0" step="any" required placeholder="e.g. 220"></label>
+<label class="field">Electricity unit rate (p/kWh)<input id="eRate" type="number" min="0" step="any" required placeholder="e.g. 25"></label>
+<label class="field">Electricity standing charge (p/day)<input id="eStanding" type="number" min="0" step="any" required placeholder="e.g. 55"></label>
+</div>
+<div id="gasFields"><hr class="divider"><h3>Gas details</h3><div class="fields">
+<label class="field">Gas usage (kWh)<input id="gUse" type="number" min="0" step="any" required></label>
+<label class="field">Gas unit rate (p/kWh)<input id="gRate" type="number" min="0" step="any" required></label>
+<label class="field">Gas standing charge (p/day)<input id="gStanding" type="number" min="0" step="any" required></label>
+</div></div>
+<div class="actions"><button class="secondary" type="button" id="back">← Back</button><button class="primary" type="submit">Calculate forecast →</button></div>
+</section>
+<p id="formError" class="error" role="alert"></p>
+</form>
+</div>
+<div id="calculating" class="loading" hidden aria-live="polite" aria-busy="true">
+<div class="orbit" aria-hidden="true"><svg viewBox="0 0 210 210"><circle cx="105" cy="105" r="96" fill="#fff2dc" stroke="#ead5b4"/><g class="spin"><circle cx="105" cy="105" r="80" fill="none" stroke="#dc9d48" stroke-dasharray="4 8"/><circle cx="105" cy="25" r="7" fill="#b94c23"/><circle cx="174" cy="145" r="5" fill="#e38d2c"/><circle cx="36" cy="145" r="5" fill="#b94c23"/></g><g class="pulse"><circle cx="105" cy="105" r="48" fill="#f9d391"/><circle cx="105" cy="105" r="30" fill="#ef9f2f"/><g stroke="#ad4b21" stroke-width="3" stroke-linecap="round"><path d="M105 65v8m0 64v8m-40-40h8m64 0h8m-68-28 6 6m44 44 6 6m-56 0 6-6m44-44 6-6"/></g></g></svg></div>
+<h2>Calculating your forecast</h2><p id="loadingStatus">Gathering local weather and GB grid data…</p>
+</div>
+<div id="resultView" hidden>
+<div class="result-head"><div><div class="eyebrow">Your forecast</div><h2 id="resultTitle">Next month</h2></div><button class="secondary" id="edit" type="button">Edit details</button></div>
+<p id="resultPlace" class="lead"></p>
+<div class="total"><div class="eyebrow">Estimated monthly bill</div><div class="amount" id="total"></div><div class="hint">Includes standing charges at your entered rates.</div></div>
+<div class="metric-grid" id="metrics"></div>
+<div id="dataNotice" class="notice"></div>
+<h3>Cost breakdown</h3><div id="costBars"></div>
+<hr class="divider"><h3>How your forecast was calculated</h3><p id="story" class="lead"></p><ol id="working" class="working"></ol>
+<hr class="divider"><h3>GB electricity generation</h3><div id="gridData" aria-live="polite"></div><button type="button" class="secondary" id="retryGrid">Refresh grid data</button>
+<div class="actions"><button type="button" class="secondary" id="print">Print forecast</button><button type="button" class="secondary" id="download">Download CSV</button></div>
+</div>
+</section>
+<aside class="side">
+<div class="eyebrow">Your forecast</div><h2>What goes into it?</h2>
+<div class="feature"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10m-9 11v-7h4v7"/></svg></span><div><b>Your home</b><p>Floor area, insulation and heating settings shape the heating estimate.</p></div></div>
+<div class="feature"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></span><div><b>Local weather</b><p>Daily temperatures help adjust the heating estimate for next month.</p></div></div>
+<div class="feature"><span class="icon"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8m-8 4h8"/></svg></span><div><b>Your bill</b><p>Usage and tariff rates establish your individual cost baseline.</p></div></div>
+<div class="side-note">Your details stay in this page. Location coordinates and bill dates are sent to the weather service to retrieve relevant data.</div>
+</aside>
+</div>
+<section class="section-card" id="method"><div class="eyebrow">Transparent by design</div><h2>Our calculation method</h2><p>Each forecast uses your own bill period, home settings and local temperatures. Results show the figures used in the calculation.</p>
+<div class="method-grid">
+<div class="mini"><b>01 · Daily baseline</b><p>We divide billed kWh by the number of bill days to establish daily electricity and gas usage.</p></div>
+<div class="mini"><b>02 · Heating adjustment</b><p>We estimate the heating share using your settings and scale it by the change in heating degree days.</p></div>
+<div class="mini"><b>03 · Monthly cost</b><p>Estimated kWh × unit rate, plus daily standing charges. Pence are converted to pounds.</p></div>
+</div><details class="notice"><summary><b>View the calculation formula and assumptions</b></summary><p>For each day, heating degree days = max(0, min(18, thermostat − 2) − outdoor temperature). We sum these for the bill period and forecast month.</p><p>Assumed heating share = 0.65 × (hours / 8) × insulation factor × size factor × system factor, limited to 0–80%. Insulation factors are 0.8 for good, 1 for average and 1.25 for poor. Size factor = (floor area / 90)^0.25, limited to 0.75–1.25. The heat pump factor is 0.85 and other heating systems use 1.</p><p>When the bill averages at least 0.5 degree days per day, heating use = bill heating kWh / bill days × forecast days × (forecast average degree days / bill average degree days). Non-heating use follows the bill daily average. Otherwise all usage follows the daily average.</p><p>Cost in pounds = (kWh × pence per kWh + days × pence per day) / 100. These heating factors are illustrative and have not been calibrated to individual buildings.</p></details><p class="hint">This is a planning estimate. Heating shares are illustrative. Grid generation is informational and does not change fixed tariff costs. Forecasts beyond the weather horizon use illustrative UK monthly temperatures.</p>
+</section>
+<section class="section-card" id="sources"><div class="eyebrow">Data &amp; attribution</div><h2>Our data sources</h2>
+<div class="source-grid">
+<div class="mini"><b>Weather forecast</b><p>Open-Meteo daily temperature forecasts.</p><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Forecast documentation ↗</a></div>
+<div class="mini"><b>Historical weather</b><p>Open-Meteo historical temperatures where available.</p><a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Archive documentation ↗</a></div>
+<div class="mini"><b>GB generation mix</b><p>National Energy System Operator Carbon Intensity API.</p><a href="https://api.carbonintensity.org.uk/" target="_blank" rel="noopener">NESO API documentation ↗</a></div>
+<div class="mini"><b>Town search</b><p>Open-Meteo geocoding, with a built-in list of UK towns.</p><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Geocoding documentation ↗</a></div>
+<div class="mini"><b>Your inputs</b><p>Home details, rates and bill usage are supplied by you. They are not stored by this page.</p></div>
+<div class="mini"><b>Temperature fallback</b><p>Illustrative UK monthly means fill gaps when daily weather is unavailable.</p></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>Sun Solutions · Home energy planner</span><span>Planning estimates for Great Britain</span></div></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const DAY=86400000;
+const iso=d=>d.toISOString().slice(0,10);
+const date=s=>new Date(s+"T00:00:00Z");
+const today=()=>iso(new Date());
+const add=(s,n)=>iso(new Date(date(s).getTime()+n*DAY));
+const days=(a,b)=>Math.round((date(b)-date(a))/DAY);
+const fmt=(n,d=1)=>Number(n).toLocaleString("en-GB",{maximumFractionDigits:d});
+const gbp=n=>n.toLocaleString("en-GB",{style:"currency",currency:"GBP"});
+function el(tag,cls,text){
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!==undefined)e.textContent=text;
+  return e;
+}
+const towns=[
+ ["London",51.5072,-.1276],["Manchester",53.4808,-2.2426],["Birmingham",52.4862,-1.8904],
+ ["Liverpool",53.4084,-2.9916],["Leeds",53.8008,-1.5491],["Bristol",51.4545,-2.5879],
+ ["Sheffield",53.3811,-1.4701],["Newcastle upon Tyne",54.9783,-1.6178],["Nottingham",52.9548,-1.1581],
+ ["Leicester",52.6369,-1.1398],["Coventry",52.4068,-1.5197],["Brighton",50.8225,-.1372],
+ ["Southampton",50.9097,-1.4044],["Portsmouth",50.8198,-1.088],["Oxford",51.752,-1.2577],
+ ["Cambridge",52.2053,.1218],["Norwich",52.6309,1.2974],["York",53.959,-1.0815],
+ ["Hull",53.7676,-.3274],["Plymouth",50.3755,-4.1427],["Exeter",50.7184,-3.5339],
+ ["Cardiff",51.4816,-3.1791],["Swansea",51.6214,-3.9436],["Belfast",54.5973,-5.9301],
+ ["Edinburgh",55.9533,-3.1883],["Glasgow",55.8642,-4.2518],["Aberdeen",57.1497,-2.0943],
+ ["Dundee",56.462,-2.9707],["Inverness",57.4778,-4.2247],["Newport",51.5842,-2.9977]
+];
+let selected=null, lastResult=null, gridVersion=0;
+for(const [name] of towns){const o=el("option");o.value=name;$("towns").append(o);}
+function knownTown(){
+ const q=$("town").value.trim().toLowerCase();
+ const t=towns.find(x=>x[0].toLowerCase()===q);
+ return t?{name:t[0],lat:t[1],lon:t[2]}:null;
+}
+function useTown(t){
+ selected=t;$("town").value=t.name;
+ $("townStatus").textContent="Location selected · "+t.name;
+ $("townChoices").replaceChildren();
+}
+$("town").addEventListener("input",()=>{
+ selected=knownTown();$("townChoices").replaceChildren();
+ $("townStatus").textContent=selected?"Location selected · "+selected.name:"Search to select a UK location.";
+});
+async function request(url,timeout=8000){
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),timeout);
+ try{
+  const r=await fetch(url,{signal:controller.signal});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return await r.json();
+ }finally{clearTimeout(timer);}
+}
+let searchVersion=0;
+async function findTown(){
+ const q=$("town").value.trim(), id=++searchVersion;
+ if(knownTown()){useTown(knownTown());return;}
+ if(q.length<2){$("townStatus").textContent="Enter at least two characters.";return;}
+ $("townStatus").textContent="Searching for a UK location…";
+ $("townChoices").replaceChildren();
+ try{
+  const r=await request("https://geocoding-api.open-meteo.com/v1/search?count=30&language=en&name="+encodeURIComponent(q));
+  if(id!==searchVersion||$("town").value.trim()!==q)return;
+  const found=(r.results||[]).filter(p=>p.country_code==="GB"&&Number.isFinite(p.latitude)&&Number.isFinite(p.longitude));
+  $("townStatus").textContent=found.length?"Choose a matching location.":"No UK match found. Try a nearby town.";
+  for(const p of found){
+   const name=[p.name,p.admin1].filter(Boolean).join(", ");
+   const b=el("button","",name);b.type="button";
+   b.onclick=()=>useTown({name,lat:p.latitude,lon:p.longitude});
+   $("townChoices").append(b);
+  }
+ }catch{
+  if(id===searchVersion)$("townStatus").textContent="Town search is unavailable. Choose a town from the suggested list or try again.";
+ }
+}
+$("findTown").onclick=findTown;
+function switchStep(n){
+ $("homeStep").hidden=n!==1;$("billStep").hidden=n!==2;
+ $("stepOne").className="step "+(n===1?"current":"done");
+ $("stepTwo").className="step "+(n===2?"current":"");
+ $("formError").textContent="";
+}
+function validSection(section){
+ for(const field of $(section).querySelectorAll("input,select")){
+  if(!field.disabled&&!field.reportValidity())return false;
+ }
+ return true;
+}
+function updateGas(){
+ const on=$("gasConnected").checked;
+ $("gasFields").hidden=!on;
+ $("gasFields").querySelectorAll("input").forEach(x=>x.disabled=!on);
+ if(!on&&$("heating").value==="gas")$("gasConnected").checked=true;
+ if(!on&&$("heating").value==="gas"){
+  $("gasFields").hidden=false;$("gasFields").querySelectorAll("input").forEach(x=>x.disabled=false);
+ }
+}
+$("gasConnected").onchange=updateGas;
+$("heating").onchange=()=>{if($("heating").value==="gas")$("gasConnected").checked=true;updateGas();};
+$("next").onclick=()=>{
+ if(!selected&&knownTown())useTown(knownTown());
+ if(!selected){$("formError").textContent="Select a location using Find town first.";return;}
+ if(!validSection("homeStep"))return;
+ updateGas();switchStep(2);$("billStep").querySelector("input").focus();
+};
+$("back").onclick=()=>{switchStep(1);$("town").focus();};
+$("start").value=add(today(),-30);
+$("end").value=add(today(),-1);
+$("start").max=add(today(),-1);$("end").max=add(today(),-1);
+updateGas();
+function read(){
+ const p={...selected,gas:$("gasConnected").checked,area:+$("area").value,
+ insulation:$("insulation").value,mode:$("heating").value,thermostat:+$("thermostat").value,
+ hours:+$("hours").value,start:$("start").value,end:$("end").value,
+ eu:+$("eUse").value,er:+$("eRate").value,es:+$("eStanding").value,
+ gu:$("gasConnected").checked?+$("gUse").value:0,
+ gr:$("gasConnected").checked?+$("gRate").value:0,
+ gs:$("gasConnected").checked?+$("gStanding").value:0};
+ return p;
+}
+const monthly=[4,4,6,8,11,14,16,16,13,10,7,4];
+const climate=s=>monthly[date(s).getUTCMonth()];
+function month(){
+ const d=date(today()), y=d.getUTCFullYear(), m=d.getUTCMonth();
+ const start=iso(new Date(Date.UTC(y,m+1,1))), end=iso(new Date(Date.UTC(y,m+2,1)));
+ return {start,end,n:days(start,end)};
+}
+async function weather(p){
+ const base="latitude="+p.lat+"&longitude="+p.lon+"&daily=temperature_2m_mean&timezone=auto";
+ const urls=["https://api.open-meteo.com/v1/forecast?"+base+"&forecast_days=16&past_days=7"];
+ const archiveEnd=p.end<add(today(),-6)?p.end:add(today(),-6);
+ if(p.start<=archiveEnd)urls.push("https://archive-api.open-meteo.com/v1/archive?"+base+"&start_date="+p.start+"&end_date="+archiveEnd);
+ const responses=await Promise.allSettled(urls.map(u=>request(u)));
+ const values=new Map();
+ for(const r of responses){
+  if(r.status!=="fulfilled")continue;
+  const d=r.value.daily;
+  if(!Array.isArray(d?.time)||!Array.isArray(d?.temperature_2m_mean))continue;
+  d.time.forEach((s,i)=>{if(Number.isFinite(d.temperature_2m_mean[i]))values.set(s,d.temperature_2m_mean[i]);});
+ }
+ return values;
+}
+function gridRecord(payload){
+ const raw=payload?.data, records=Array.isArray(raw)?raw:[raw];
+ return records.filter(r=>r&&Number.isFinite(Date.parse(r.from))&&Array.isArray(r.generationmix)&&
+  r.generationmix.some(x=>typeof x.fuel==="string"&&Number.isFinite(x.perc)))
+  .sort((a,b)=>Date.parse(b.from)-Date.parse(a.from))[0]||null;
+}
+async function grid(){
+ const urls=["https://api.carbonintensity.org.uk/generation",
+ "https://api.carbonintensity.org.uk/generation/"+new Date().toISOString().slice(0,16)+"Z/pt24h"];
+ for(const u of urls){try{const r=gridRecord(await request(u,5500));if(r)return r;}catch{}}
+ return null;
+}
+function model(p,temps){
+ const m=month(), bill=days(p.start,p.end)+1, base=Math.min(18,p.thermostat-2);
+ function degree(start,count){
+  let h=0,live=0;
+  for(let i=0;i<count;i++){
+   const s=add(start,i), t=temps.get(s);
+   if(Number.isFinite(t))live++;
+   h+=Math.max(0,base-(Number.isFinite(t)?t:climate(s)));
+  }
+  return {h,live};
+ }
+ const b=degree(p.start,bill), f=degree(m.start,m.n);
+ const fuel=p.mode==="gas"?"gas":(["electric","heatpump"].includes(p.mode)?"electric":null);
+ const insulation={good:.8,average:1,poor:1.25}[p.insulation];
+ const size=Math.min(1.25,Math.max(.75,(p.area/90)**.25));
+ const share=fuel?Math.min(.8,Math.max(0,.65*(p.hours/8)*insulation*size*(p.mode==="heatpump"?.85:1))):0;
+ const use={electric:p.eu/bill*m.n,gas:p.gu/bill*m.n};
+ const scale=!!fuel&&b.h/bill>=.5;
+ const ratio=scale?(f.h/m.n)/(b.h/bill):1;
+ let heat=0,other=0;
+ if(scale){
+  const daily=(fuel==="gas"?p.gu:p.eu)/bill;
+  other=daily*(1-share)*m.n;heat=daily*share*m.n*ratio;
+  use[fuel]=other+heat;
+ }
+ const eCost=(use.electric*p.er+m.n*p.es)/100;
+ const gCost=p.gas?(use.gas*p.gr+m.n*p.gs)/100:0;
+ return {...m,bill,base,b,f,fuel,share,scale,ratio,heat,other,use,eCost,gCost,total:eCost+gCost};
+}
+function drawGrid(r){
+ const box=$("gridData");
+ if(!r){box.replaceChildren(el("p","notice","GB grid data is temporarily unavailable. Please refresh to try again."));return;}
+ const mix=r.generationmix.filter(x=>typeof x.fuel==="string"&&Number.isFinite(x.perc)).sort((a,b)=>b.perc-a.perc);
+ const renewable=mix.filter(x=>["wind","solar","hydro","biomass"].includes(x.fuel)).reduce((a,x)=>a+x.perc,0);
+ const stamp=new Date(r.from).toLocaleString("en-GB",{timeZone:"Europe/London",dateStyle:"medium",timeStyle:"short"});
+ const children=[el("p","",fmt(renewable)+"% renewable · Period starting "+stamp+" UK time")];
+ for(const x of mix){
+  const row=el("div","row");row.append(el("span","",x.fuel),el("span","",fmt(x.perc)+"%"));
+  const bar=el("div","bar"), i=el("i");i.style.width=Math.max(0,Math.min(100,x.perc))+"%";bar.append(i);
+  children.push(row,bar);
+ }
+ children.push(el("p","hint","National generation mix is informational. It does not change your fixed tariff."));
+ box.replaceChildren(...children);
+}
+function display(p,f){
+ $("resultTitle").textContent=date(f.start).toLocaleDateString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"})+" forecast";
+ $("resultPlace").textContent=p.name+" · "+f.n+" days";
+ $("total").textContent=gbp(f.total);
+ const metrics=[];
+ for(const [title,cost,usage] of [["Electricity",f.eCost,fmt(f.use.electric)+" kWh"],["Gas",f.gCost,p.gas?fmt(f.use.gas)+" kWh":"No gas supply"]]){
+  const m=el("div","metric");m.append(el("span","hint",title),el("strong","",gbp(cost)),el("span","hint",usage));metrics.push(m);
+ }
+ $("metrics").replaceChildren(...metrics);
+ const live=f.f.live, hist=f.b.live;
+ $("dataNotice").textContent="Weather coverage · "+live+"/"+f.n+" forecast days and "+hist+"/"+f.bill+" bill days from Open-Meteo. Missing days use illustrative UK monthly temperatures.";
+ const bars=[];
+ for(const [label,cost] of [["Electricity",f.eCost],["Gas",f.gCost]]){
+  const row=el("div","row");row.append(el("span","",label),el("span","",gbp(cost)));
+  const bar=el("div","bar"), i=el("i");i.style.width=(f.total?cost/f.total*100:0)+"%";bar.append(i);bars.push(row,bar);
+ }
+ $("costBars").replaceChildren(...bars);
+ const mode={gas:"gas boiler",electric:"electric heating",heatpump:"heat pump",none:"no space heating"}[p.mode];
+ $("story").textContent="Your "+fmt(p.area)+" m² home in "+p.name+" uses "+mode+
+  " with "+p.insulation+" insulation. We combined these settings with your "+f.bill+"-day bill and local temperatures.";
+ const steps=[
+  "Daily baseline: "+fmt(p.eu/f.bill,2)+" kWh electricity and "+fmt(p.gu/f.bill,2)+" kWh gas.",
+  "Heating base: "+fmt(f.base)+"°C. We sum max(0, base − daily outdoor temperature). Bill period: "+fmt(f.b.h)+" degree days; forecast: "+fmt(f.f.h)+" degree days."
+ ];
+ if(f.scale){
+  steps.push("Estimated heating share: "+fmt(f.share*100)+"%. This uses your heating hours, insulation, floor area and system. The share is capped at 80%.");
+  steps.push("The forecast-to-bill daily degree-day ratio is "+fmt(f.ratio,2)+"×. Estimated heating is "+fmt(f.heat)+" kWh and other usage on that fuel is "+fmt(f.other)+" kWh.");
+ }else steps.push("We retained daily averages because there is no space heating or the bill period has too few degree days for reliable scaling.");
+ steps.push("Electricity: "+fmt(f.use.electric)+" kWh × "+fmt(p.er,2)+"p + "+f.n+" × "+fmt(p.es,2)+"p standing charge = "+gbp(f.eCost)+".");
+ if(p.gas)steps.push("Gas: "+fmt(f.use.gas)+" kWh × "+fmt(p.gr,2)+"p + "+f.n+" × "+fmt(p.gs,2)+"p standing charge = "+gbp(f.gCost)+".");
+ $("working").replaceChildren(...steps.map(s=>el("li","",s)));
+}
+function view(which){
+ $("formView").hidden=which!=="form";
+ $("calculating").hidden=which!=="loading";
+ $("resultView").hidden=which!=="result";
+ if(which!=="form")$("builder").scrollIntoView({behavior:"instant",block:"start"});
+}
+$("energyForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if($("billStep").hidden)return;
+ if(!selected||!validSection("billStep"))return;
+ const p=read();
+ if(p.end<p.start||p.end>=today()||days(p.start,p.end)>365){
+  $("formError").textContent="Use a completed bill period of 1–366 days, ending before today.";return;
+ }
+ view("loading");$("loadingStatus").textContent="Gathering local weather and GB grid data…";
+ const version=++gridVersion;
+ const [wr,gr]=await Promise.allSettled([weather(p),grid(),new Promise(r=>setTimeout(r,1100))]);
+ $("loadingStatus").textContent="Applying your home settings…";
+ const temps=wr.status==="fulfilled"?wr.value:new Map();
+ const f=model(p,temps);lastResult={p,f};
+ display(p,f);
+ if(version===gridVersion)drawGrid(gr.status==="fulfilled"?gr.value:null);
+ view("result");$("resultTitle").setAttribute("tabindex","-1");$("resultTitle").focus({preventScroll:true});
+});
+$("edit").onclick=()=>{++gridVersion;$("homeStep").addEventListener("keydown",e=>{if(e.key==="Enter" && e.target.tagName!=="BUTTON" && e.target.tagName!=="SELECT"){e.preventDefault();$("next").click();}});
+view("form");switchStep(1);$("town").focus();};
+$("retryGrid").onclick=async()=>{
+ const version=++gridVersion;$("gridData").textContent="Refreshing GB generation data…";
+ const r=await grid();if(version===gridVersion)drawGrid(r);
+};
+$("print").onclick=()=>window.print();
+$("download").onclick=()=>{
+ if(!lastResult)return;
+ const {p,f}=lastResult;
+ const rows=[["Sun Solutions forecast",f.start],["Location",p.name],["Days",f.n],
+ ["Electricity kWh",f.use.electric.toFixed(2)],["Gas kWh",f.use.gas.toFixed(2)],
+ ["Electricity GBP",f.eCost.toFixed(2)],["Gas GBP",f.gCost.toFixed(2)],["Total GBP",f.total.toFixed(2)],
+ ["Forecast weather days",f.f.live],["Historical weather days",f.b.live],
+ ["Note","Planning estimate; missing weather uses illustrative UK monthly means"]];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ const a=el("a");a.href=url;a.download="sun-solutions-"+f.start+".csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+view("form");switchStep(1);
+</script>
+</body>
+</html>
