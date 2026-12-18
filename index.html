@@ -17,6 +17,33 @@ header{position:sticky;top:0;z-index:5;background:#fffaf1f2;border-bottom:1px so
 @media(max-width:600px){.wrap{width:calc(100% - 28px)}.nav{flex-wrap:wrap;gap:4px;padding:10px 0}.brand{font-size:1.2rem}.brand svg{width:34px;height:34px}.links{width:100%;justify-content:space-between;gap:6px}.links a{font-size:.8rem}.hero{grid-template-columns:1fr;margin:14px auto 18px}.hero-copy{padding:23px 22px 0}.hero-art{min-height:0;height:155px;justify-content:end}.hero-art svg{height:180px;width:auto;max-width:100%}.fields,.method-grid,.source-grid{grid-template-columns:1fr}.inline{align-items:stretch;flex-direction:column}.inline button{align-self:start}.actions{flex-wrap:wrap}.step{font-size:.78rem}.connector{max-width:24px}.metric-grid{grid-template-columns:1fr 1fr}.panel{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 @media print{header,.hero,.side,.actions,.links,.footer,#method,#sources{display:none!important}.workspace{display:block}.panel,.metric,.total{box-shadow:none}body{background:white}}
+
+.workspace:has(#resultView:not([hidden])){display:block}.workspace:has(#resultView:not([hidden])) .side{display:none}
+body:has(#resultView:not([hidden])) .hero{display:none}
+.dash-summary{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:stretch;margin:18px 0 22px}
+.dash-summary .total{margin:0;display:flex;flex-direction:column;justify-content:center}
+.dash-summary .metric-grid{align-items:stretch}.dash-summary .metric{display:flex;flex-direction:column;justify-content:center}
+.dash-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+.dash-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.dash-card h3{font-family:Georgia,serif;font-size:1.6rem;font-weight:500;letter-spacing:-.035em;margin:5px 0 12px}
+.dash-heading{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}
+.seg{display:flex;background:#f3e6d3;padding:3px;border-radius:10px;gap:3px}
+.seg button{background:transparent;color:var(--muted);padding:6px 12px;border-radius:7px;font-size:.85rem;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--white);color:var(--deep);box-shadow:0 1px 4px #69401c25}
+.chart-layout{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:18px;align-items:center;margin:12px 0}
+.donut{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#eee1cd;transition:background .2s}
+.donut-hole{width:72%;aspect-ratio:1;border-radius:50%;background:var(--white);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.donut-hole strong{font-size:clamp(1.05rem,2.6vw,1.65rem);line-height:1.15;color:var(--deep)}.donut-hole span{font-size:.75rem;color:var(--muted)}
+.legend{display:grid;gap:7px}.legend button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fff8ec;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px;font-size:.85rem}
+.legend button[aria-pressed=true]{border-color:var(--orange);background:#fce8ce}.swatch{width:11px;height:11px;flex:none;border-radius:50%}.legend b{margin-left:auto;white-space:nowrap}
+.chart-detail,.scenario-result{background:#f8ecd7;border-radius:10px;padding:12px;font-size:.9rem;color:var(--deep);margin:12px 0 0}
+.tip{padding:12px 0;border-top:1px solid var(--line)}.tip b{display:block;color:var(--deep)}.tip p{font-size:.9rem;color:var(--muted);margin:3px 0 0}
+.scenario input[type=range]{padding:0;min-height:30px;accent-color:var(--orange);border:0;background:transparent}
+.scenario-result{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap}.scenario-result strong{font-size:1.4rem}.scenario-result span:last-child{font-size:.85rem}
+.detail-card{margin-top:16px}.detail-card summary{font-weight:750;cursor:pointer;color:var(--deep)}
+@media(max-width:800px){.dash-grid,.dash-summary{grid-template-columns:1fr}.chart-layout{grid-template-columns:minmax(110px,170px) 1fr}}
+@media(max-width:440px){.chart-layout{grid-template-columns:1fr}.donut{max-width:165px;margin:auto}.dash-card{padding:15px}}
+@media print{.seg,#scenarioControls,.scenario,#retryGrid{display:none!important}.dash-grid{display:block}.dash-card{margin:10px 0}}
 </style>
 </head>
 <body>
@@ -93,14 +120,25 @@ Sun Solutions</a>
 <h2>Calculating your forecast</h2><p id="loadingStatus">Preparing your home profile…</p><div class="load-track" role="progressbar" aria-label="Forecast preparation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadProgress"><i id="loadFill"></i></div><p class="hint" id="loadPercent">0% prepared</p><div class="fact"><div class="eyebrow">☀ Energy fact</div><p id="factText"></p><a id="factSource" target="_blank" rel="noopener">Read the source ↗</a></div>
 </div>
 <div id="resultView" hidden>
-<div class="result-head"><div><div class="eyebrow">Your forecast</div><h2 id="resultTitle">Next month</h2></div><button class="secondary" id="edit" type="button">Edit details</button></div>
-<p id="resultPlace" class="lead"></p>
-<div class="total"><div class="eyebrow">Estimated monthly bill</div><div class="amount" id="total"></div><div class="hint">Includes standing charges at your entered rates.</div></div>
-<div class="metric-grid" id="metrics"></div>
+<div class="result-head"><div><div class="eyebrow">Your energy dashboard</div><h2 id="resultTitle" tabindex="-1">Next month</h2><p id="resultPlace" class="muted"></p></div><button class="secondary" id="edit" type="button">Edit home profile</button></div>
+<div class="dash-summary">
+ <div class="total"><div class="eyebrow">Estimated monthly bill</div><div class="amount" id="total"></div><div class="hint">Includes standing charges at your entered rates.</div></div>
+ <div class="metric-grid" id="metrics"></div>
+</div>
+<div class="dash-grid">
+ <section class="dash-card"><div class="dash-heading"><div><div class="eyebrow">Forecast breakdown</div><h3>Where it goes</h3></div>
+ <div class="seg" role="group" aria-label="Chart measure"><button type="button" id="showCost" aria-pressed="true">Cost</button><button type="button" id="showUse" aria-pressed="false">Usage</button></div></div>
+ <div class="chart-layout"><div class="donut" id="donut" role="img" aria-label="Forecast breakdown"><div class="donut-hole"><strong id="chartTotal"></strong><span id="chartUnit"></span></div></div><div id="chartLegend" class="legend"></div></div>
+ <p id="chartDetail" class="chart-detail" aria-live="polite"></p></section>
+ <section class="dash-card"><div class="eyebrow">Based on your forecast</div><h3>Key insights &amp; tips</h3><div id="tips"></div></section>
+ <section class="dash-card scenario"><div class="eyebrow">Explore a scenario</div><h3>What if you changed the thermostat?</h3><p class="muted">Move the slider to see an illustrative change in next month’s bill. Your original forecast stays unchanged.</p>
+ <div id="scenarioControls"><div class="row"><label for="scenarioTemp">Scenario thermostat</label><strong id="scenarioValue"></strong></div>
+ <input id="scenarioTemp" type="range" min="12" max="24" step=".5"><div class="scenario-result"><span>Scenario estimate</span><strong id="scenarioCost"></strong><span id="scenarioDelta"></span></div></div>
+ <p id="scenarioNote" class="hint"></p></section>
+ <section class="dash-card"><div class="eyebrow">National context</div><h3>GB electricity mix</h3><div id="gridData" aria-live="polite"></div><button type="button" class="secondary" id="retryGrid">Refresh grid data</button></section>
+</div>
 <div id="dataNotice" class="notice"></div>
-<h3>Cost breakdown</h3><div id="costBars"></div>
-<hr class="divider"><h3>How your forecast was calculated</h3><p id="story" class="lead"></p><ol id="working" class="working"></ol>
-<hr class="divider"><h3>GB electricity generation</h3><div id="gridData" aria-live="polite"></div><button type="button" class="secondary" id="retryGrid">Refresh grid data</button>
+<details class="dash-card detail-card"><summary>How your forecast was calculated</summary><p id="story" class="lead"></p><ol id="working" class="working"></ol></details>
 <div class="actions"><button type="button" class="secondary" id="print">Print forecast</button><button type="button" class="secondary" id="download">Download CSV</button></div>
 </div>
 </section>
@@ -379,6 +417,86 @@ function drawGrid(r){
  children.push(el("p","hint","National generation mix is informational. It does not change your fixed tariff."));
  box.replaceChildren(...children);
 }
+const palette=["#b94c23","#e7a23a"];
+let chartMode="cost",chartIndex=0;
+function drawChart(){
+ if(!lastResult)return;
+ const {p,f}=lastResult, cost=chartMode==="cost";
+ const values=cost?[f.eCost,f.gCost]:[f.use.electric,f.use.gas];
+ const total=values.reduce((a,b)=>a+b,0), format=cost?gbp:n=>fmt(n)+" kWh";
+ const names=["Electricity","Gas"];
+ let angle=0;
+ const stops=values.map((v,i)=>{const a=angle;angle+=total?v/total*360:0;return palette[i]+" "+a+"deg "+angle+"deg";});
+ $("donut").style.background=total?"conic-gradient("+stops.join(",")+")":"#eee1cd";
+ $("donut").setAttribute("aria-label",names.map((n,i)=>n+" "+format(values[i])).join(", "));
+ $("chartTotal").textContent=cost?gbp(total):fmt(total);
+ $("chartUnit").textContent=cost?"Total bill":"Total kWh";
+ $("showCost").setAttribute("aria-pressed",String(cost));
+ $("showUse").setAttribute("aria-pressed",String(!cost));
+ const legend=values.map((v,i)=>{
+  const b=el("button","");b.type="button";b.setAttribute("aria-pressed",String(chartIndex===i));
+  const dot=el("span","swatch");dot.style.background=palette[i];
+  b.append(dot,el("span","",names[i]),el("b","",format(v)));
+  b.onclick=()=>{chartIndex=i;drawChart();$("chartLegend").children[i].focus();};return b;
+ });
+ $("chartLegend").replaceChildren(...legend);
+ const electricity=chartIndex===0, standing=(electricity?p.es:p.gs)*f.n/100;
+ const connected=electricity||p.gas;
+ $("chartDetail").textContent=cost
+  ? names[chartIndex]+": "+(connected?gbp(values[chartIndex]-standing)+" usage + "+gbp(standing)+" standing charges.": "No gas supply.")
+  : names[chartIndex]+": "+fmt(values[chartIndex])+" kWh estimated for "+f.n+" days"+(total?" ("+fmt(values[chartIndex]/total*100)+"% of total usage).":".");
+}
+$("showCost").onclick=()=>{chartMode="cost";chartIndex=0;drawChart();};
+$("showUse").onclick=()=>{chartMode="usage";chartIndex=0;drawChart();};
+function drawTips(p,f){
+ const tips=[];
+ const dominant=f.eCost>=f.gCost?"Electricity":"Gas";
+ if(f.total>0)tips.push([dominant+" is your largest cost",
+  fmt(Math.max(f.eCost,f.gCost)/f.total*100)+"% of your estimated bill comes from "+dominant.toLowerCase()+". Review its unit rate and usage first."]);
+ if(f.scale&&f.heat>0&&f.ratio>1.1)tips.push(["Heating demand is higher",
+  "The forecast has "+fmt((f.ratio-1)*100)+"% more daily heating degree days than your bill period. Check your heating schedule before the month starts."]);
+ else if(f.scale&&f.heat>0&&f.ratio<.9)tips.push(["Lower heating demand",
+  "The model expects fewer daily heating degree days than your bill period. Review the forecast as the month approaches."]);
+ if(["E","F","G"].includes(p.epc))tips.push(["Review your EPC",
+  "Your rating is "+p.epc+". Check the recommendations on your certificate for improvements relevant to your property."]);
+ const standing=(p.es+(p.gas?p.gs:0))*f.n/100;
+ if(f.total&&standing/f.total>.15)tips.push(["Standing charges matter",
+  "About "+fmt(standing/f.total*100)+"% of the forecast bill is standing charges. Compare daily charges as well as unit rates when reviewing tariffs."]);
+ if(f.f.live<f.n/2)tips.push(["Weather coverage is limited",
+  "Only "+f.f.live+" of "+f.n+" days have a live weather forecast. Recalculate closer to the month for more coverage."]);
+ if(tips.length<3)tips.push(["Track your usage",
+  "Your estimated daily use is "+fmt((f.use.electric+f.use.gas)/f.n)+" kWh. Compare it with your next bill to see how the forecast performed."]);
+ $("tips").replaceChildren(...tips.slice(0,3).map(([title,body])=>{
+  const t=el("div","tip");t.append(el("b","",title),el("p","",body));return t;
+ }));
+}
+function drawScenario(){
+ if(!lastResult)return;
+ const {p,f,temps}=lastResult, slider=$("scenarioTemp"), target=+slider.value;
+ $("scenarioValue").textContent=fmt(target)+"°C";
+ let h=0;
+ const base=Math.max(0,f.base+target-p.thermostat);
+ for(let i=0;i<f.n;i++){
+  const d=add(f.start,i), t=temps.get(d);
+  h+=Math.max(0,base-(Number.isFinite(t)?t:climate(d)));
+ }
+ const rate=f.fuel==="gas"?p.gr:p.er;
+ const delta=f.heat*(h/f.f.h-1)*rate/100;
+ $("scenarioCost").textContent=gbp(Math.max(0,f.total+delta));
+ $("scenarioDelta").textContent=Math.abs(delta)<.01?"Same as forecast":gbp(Math.abs(delta))+(delta<0?" lower":" higher")+" than forecast";
+}
+function setupScenario(p,f){
+ const available=f.scale&&f.heat>0&&f.f.h>0;
+ $("scenarioControls").hidden=!available;
+ $("scenarioNote").textContent=available
+  ?"Illustrative sensitivity only. The model shifts the heating base by the thermostat change and holds other usage and rates fixed."
+  :"A thermostat scenario is unavailable because this forecast has no scalable space-heating demand.";
+ if(!available)return;
+ const s=$("scenarioTemp");s.min=String(Math.min(12,p.thermostat));s.max=String(Math.max(24,p.thermostat));s.value=String(p.thermostat);
+ drawScenario();
+}
+$("scenarioTemp").oninput=drawScenario;
+
 function display(p,f){
  $("resultTitle").textContent=date(f.start).toLocaleDateString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"})+" forecast";
  $("resultPlace").textContent=p.name+" · "+f.n+" days";
@@ -390,12 +508,7 @@ function display(p,f){
  $("metrics").replaceChildren(...metrics);
  const live=f.f.live, hist=f.b.live;
  $("dataNotice").textContent="Weather coverage · "+live+"/"+f.n+" forecast days and "+hist+"/"+f.bill+" bill days from Open-Meteo. Missing days use illustrative UK monthly temperatures.";
- const bars=[];
- for(const [label,cost] of [["Electricity",f.eCost],["Gas",f.gCost]]){
-  const row=el("div","row");row.append(el("span","",label),el("span","",gbp(cost)));
-  const bar=el("div","bar"), i=el("i");i.style.width=(f.total?cost/f.total*100:0)+"%";bar.append(i);bars.push(row,bar);
- }
- $("costBars").replaceChildren(...bars);
+ chartMode="cost";chartIndex=0;drawChart();drawTips(p,f);setupScenario(p,f);
  const mode={gas:"gas boiler",electric:"electric heating",heatpump:"heat pump",none:"no space heating"}[p.mode];
  $("story").textContent="Your "+fmt(p.area)+" m² home in "+p.name+" uses "+(p.mode==="gas"?"a gas boiler":mode)+
   " with "+(p.epc==="unknown"?"an unknown EPC rating":"EPC rating "+p.epc)+". We combined these settings with your "+f.bill+"-day bill and local temperatures.";
@@ -430,7 +543,7 @@ $("energyForm").addEventListener("submit",async e=>{
  const [wr,gr]=await Promise.allSettled([weather(p),grid(),animation]);
  $("loadingStatus").textContent="Applying your home settings…";
  const temps=wr.status==="fulfilled"?wr.value:new Map();
- const f=model(p,temps);lastResult={p,f};
+ const f=model(p,temps);lastResult={p,f,temps};
  display(p,f);
  if(version===gridVersion)drawGrid(gr.status==="fulfilled"?gr.value:null);
  view("result");$("resultTitle").setAttribute("tabindex","-1");$("resultTitle").focus({preventScroll:true});
