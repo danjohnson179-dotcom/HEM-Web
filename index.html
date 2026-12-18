@@ -44,6 +44,14 @@ body:has(#resultView:not([hidden])) .hero{display:none}
 @media(max-width:800px){.dash-grid,.dash-summary{grid-template-columns:1fr}.chart-layout{grid-template-columns:minmax(110px,170px) 1fr}}
 @media(max-width:440px){.chart-layout{grid-template-columns:1fr}.donut{max-width:165px;margin:auto}.dash-card{padding:15px}}
 @media print{.seg,#scenarioControls,.scenario,#retryGrid{display:none!important}.dash-grid{display:block}.dash-card{margin:10px 0}}
+
+.dash-summary{grid-template-columns:1fr 1.1fr .95fr}
+.temp-card{background:linear-gradient(130deg,#fff0d4,#fce1b8);border:1px solid #e9c897;border-radius:16px;padding:16px;min-width:0}
+.temp-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.temp-heading svg{width:28px;height:28px;flex:none}
+.temp-card h3{font-size:1rem;margin:4px 0;color:var(--ink)}.temp-value{font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.15;font-weight:800;letter-spacing:-.06em;color:var(--deep)}
+.temp-trend{display:block;width:100%;height:44px;margin:7px 0}.temp-card .hint{margin:0;line-height:1.35}
+@media(max-width:1050px){.dash-summary{grid-template-columns:1fr 1fr}.temp-card{grid-column:1/-1}}
+@media(max-width:800px){.dash-summary{grid-template-columns:1fr}.temp-card{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -124,6 +132,12 @@ Sun Solutions</a>
 <div class="dash-summary">
  <div class="total"><div class="eyebrow">Estimated monthly bill</div><div class="amount" id="total"></div><div class="hint">Includes standing charges at your entered rates.</div></div>
  <div class="metric-grid" id="metrics"></div>
+ <section class="temp-card" aria-label="Monthly temperature">
+  <div class="temp-heading"><span class="eyebrow">Local weather</span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#f3ad39"/><g stroke="#a94c21" stroke-width="2" stroke-linecap="round"><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/></g></svg></div>
+  <h3>Average temperature</h3><div class="temp-value" id="tempValue"></div>
+  <svg class="temp-trend" viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true"><path id="tempArea" fill="#e6a544" opacity=".2"/><path id="tempLine" fill="none" stroke="#b94c23" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+  <p id="tempCoverage" class="hint"></p>
+ </section>
 </div>
 <div class="dash-grid">
  <section class="dash-card"><div class="dash-heading"><div><div class="eyebrow">Forecast breakdown</div><h3>Where it goes</h3></div>
@@ -497,6 +511,25 @@ function setupScenario(p,f){
 }
 $("scenarioTemp").oninput=drawScenario;
 
+function temperatureSeries(f,temps){
+ const daily=[];let live=0;
+ for(let i=0;i<f.n;i++){
+  const d=add(f.start,i), t=temps.get(d);
+  if(Number.isFinite(t))live++;
+  daily.push(Number.isFinite(t)?t:climate(d));
+ }
+ return {daily,live,mean:daily.reduce((a,b)=>a+b,0)/daily.length};
+}
+function drawTemperature(f,temps){
+ const t=temperatureSeries(f,temps);
+ $("tempValue").textContent=fmt(t.mean)+"°C";
+ $("tempCoverage").textContent="Mean of daily temperatures · "+t.live+"/"+f.n+" days from Open-Meteo"+(t.live<f.n?". Remaining days use illustrative UK averages.":".");
+ const low=Math.min(...t.daily), high=Math.max(...t.daily), span=Math.max(1,high-low);
+ const points=t.daily.map((v,i)=>[4+i*212/Math.max(1,t.daily.length-1),48-(v-low)/span*40]);
+ const line=points.map(([x,y],i)=>(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)).join(" ");
+ $("tempLine").setAttribute("d",line);
+ $("tempArea").setAttribute("d",line+" L216 54 L4 54 Z");
+}
 function display(p,f){
  $("resultTitle").textContent=date(f.start).toLocaleDateString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"})+" forecast";
  $("resultPlace").textContent=p.name+" · "+f.n+" days";
@@ -506,6 +539,7 @@ function display(p,f){
   const m=el("div","metric");m.append(el("span","hint",title),el("strong","",gbp(cost)),el("span","hint",usage));metrics.push(m);
  }
  $("metrics").replaceChildren(...metrics);
+ drawTemperature(f,lastResult.temps);
  const live=f.f.live, hist=f.b.live;
  $("dataNotice").textContent="Weather coverage · "+live+"/"+f.n+" forecast days and "+hist+"/"+f.bill+" bill days from Open-Meteo. Missing days use illustrative UK monthly temperatures.";
  chartMode="cost";chartIndex=0;drawChart();drawTips(p,f);setupScenario(p,f);
@@ -560,7 +594,7 @@ $("download").onclick=()=>{
  const rows=[["Sun Solutions forecast",f.start],["Location",p.name],["Days",f.n],
  ["Electricity kWh",f.use.electric.toFixed(2)],["Gas kWh",f.use.gas.toFixed(2)],
  ["Electricity GBP",f.eCost.toFixed(2)],["Gas GBP",f.gCost.toFixed(2)],["Total GBP",f.total.toFixed(2)],
- ["Forecast weather days",f.f.live],["Historical weather days",f.b.live],
+ ["Average temperature Celsius",temperatureSeries(f,lastResult.temps).mean.toFixed(1)],["Forecast weather days",f.f.live],["Historical weather days",f.b.live],
  ["Note","Planning estimate; missing weather uses illustrative UK monthly means"]];
  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
