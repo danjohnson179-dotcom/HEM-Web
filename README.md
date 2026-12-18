@@ -1,31 +1,26 @@
 # Sun Solutions
 
-A responsive home energy forecasting website for Great Britain. The complete site is in index.html, including its styles, graphics and JavaScript. No build step, API key or separate asset paths are required.
+The complete responsive website is in index.html. It includes the styles, graphics and JavaScript.
 
-## Publish on GitHub Pages
+## Publish
 
-1. Extract the ZIP on your computer.
-2. Upload index.html to the root of the branch used by GitHub Pages. Replace the old index.html. You may also upload this README.
-3. Commit the changes and allow the Pages deployment to finish. Old app.js and style.css files are no longer used by this page and can be removed if nothing else uses them.
-4. Open the published Pages address and complete a forecast.
+Extract this ZIP, replace index.html in the root of the branch used by GitHub Pages, and commit. The README is optional. No build step is required.
 
-For a local preview, run python -m http.server 8000 from this folder and open http://localhost:8000.
+## Updates
 
-## Features
+- Select the home's current EPC rating A–G or Don’t know.
+- The forecast uses an illustrative EPC factor. Unknown ratings use the neutral factor of 1.
+- A ten-second animated calculation display shows a random sourced energy fact. Weather and grid requests run in parallel with the animation. Results appear when both the animation and data requests finish.
+- Choose direct unit-rate entry or calculate rates from each fuel's bill charges, usage and daily standing charge. The helper previews the derived rates.
 
-- Two-step home and bill entry with validation
-- Animated calculation graphic and personalised results
-- Live Open-Meteo forecast, historical weather and town search
-- Live NESO GB generation mix with a retry and historical fallback
-- Calculation details, weather coverage, source links, print and CSV export
-- Responsive layout and reduced-motion support
+## Tariff helper
+
+Enter charges for the selected bill period, excluding credits and adjustments. The helper subtracts the standing charges and divides the remainder by billed kWh. Zero-usage bills require direct unit-rate entry. Rates are calculated at full precision and displayed rounded.
 
 ## Data and limitations
 
-The estimate covers the next calendar month. Heating demand is scaled using heating degree days and an illustrative heating share based on home settings. The full formula is available in the site's calculation method section. Rates are assumed to be fixed throughout the month. Grid mix is shown for context and does not change the bill estimate.
+Open-Meteo provides weather and town search. NESO provides the GB generation mix. Grid mix is informational for fixed tariffs. If weather is unavailable, illustrative UK monthly means fill gaps. The heating model and EPC factors are illustrative and have not been calibrated against individual buildings. EPC ratings include more than building fabric and are not direct heat-loss measurements.
 
-Open-Meteo forecasts cover up to 16 days. Missing days use illustrative UK monthly temperatures, clearly identified in the results. If the grid API is unavailable, the site displays a retry message. Town search includes a built-in list of common towns as a fallback.
+The site does not store profiles. Coordinates and bill dates are sent to Open-Meteo for weather retrieval. Source links and calculation assumptions are available on the page. Check provider terms before commercial use.
 
-The model is for planning and has not been validated against measured household forecasts. It does not model time-of-use tariffs, exports or tariff changes. No account, database or server-side storage is included. Inputs remain in the page; coordinates and bill dates are sent to Open-Meteo for weather retrieval.
-
-Check provider terms and attribution requirements before commercial deployment. Source links are provided on the site.
+For local preview, run python -m http.server 8000 in this folder and open http://localhost:8000.
