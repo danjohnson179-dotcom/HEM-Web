@@ -1,32 +1,42 @@
-# Home Energy
+# Home Energy — updated version
 
-A static household energy dashboard for Great Britain. Built with HTML, CSS and JavaScript. No build step or API keys are required for the public endpoints used here.
+A static HTML, CSS and JavaScript site for Great Britain. No build step or API key is needed for the public endpoints used here.
 
-## Run locally
+## Run
 
-From this folder, start a local web server, for example with `python -m http.server 8000`, then open http://localhost:8000. Internet access is required for live data.
+Open a terminal in this folder and run `python -m http.server 8000`. Visit http://localhost:8000. An internet connection is needed for live data.
 
-## Publish with GitHub Pages
+## Publish
 
-1. Put the contents of this folder in a GitHub repository.
-2. Open Settings > Pages and choose Deploy from a branch.
-3. Select the branch and root folder, then save.
+Copy index.html, style.css and app.js into your GitHub repository. In GitHub Pages settings, select deployment from your chosen branch and root folder. This package has not been published to GitHub.
 
-## Use
+## Customer journey
 
-Open Home settings, find and select your town, enter your tariff rates in pence, property details, heating settings and the kWh and dates from your last completed bill. Save to update the forecast. Initial values are illustrative examples. Settings are stored in your browser only.
+1. The first screen asks for a location, tariffs, property, heating settings and usage from a completed bill. No example bill or forecast is displayed.
+2. The calculate button opens a holding screen while weather and grid requests run.
+3. The results screen shows next calendar month's usage and costs, the customer's calculation steps, weather coverage and the latest available GB generation mix. Edit home profile returns to the form with its entries intact.
 
-## Model
+## Calculation
 
-The forecast covers the next calendar month. Daily usage comes from the last bill. For the heating fuel, the model assumes up to 65% of usage is heating at eight hours per day, scaled with the heating schedule and capped at 80%. Heating is scaled by the ratio of forecast to bill-period heating degree days, plus an illustrative property factor. The base temperature is the lower of 18°C and thermostat minus 2°C. The remaining usage is held constant. Heat pump electricity is already reflected in the bill baseline. Standing charges apply for every day to the entered fuels.
+The bill's inclusive dates determine the number of bill days. Electricity and gas usage are divided by those days to get daily averages.
 
-Open-Meteo supplies up to 16 days of weather forecasts and historical daily temperatures when available. Missing dates use illustrative UK monthly means. The NESO generation mix is shown as context. It does not alter costs under the fixed unit rates supported here. No time-of-use pricing, export payments, tariff changes or smart meter integration are modelled. The model is a rough estimate, not a billing calculation.
+For each day the model calculates heating degree days as max(0, base temperature minus daily mean outdoor temperature). The base is the lower of 18°C and thermostat minus 2°C. The model sums these values for the bill and forecast periods.
 
-## Data sources
+For a heating system, the assumed heating share is 0.65 × (heating hours / 8) × insulation factor × size factor × system factor, bounded to 0–0.8. Insulation factors are 0.8, 1 and 1.25 for good, average and poor. Size factor is (area / 90)^0.25 bounded to 0.75–1.25. The heat pump system factor is 0.85 and other systems use 1. These are illustrative assumptions.
+
+If the bill has at least 0.5 degree days per day, the heating portion is multiplied by the ratio of forecast to bill average degree days. The non-heating portion remains at the bill daily average. Other fuel usage follows its daily average. With too little bill-period heating demand or no space heating, the model uses daily averages. Costs equal usage × unit rate plus days × standing charge, converted from pence to pounds. Gas charges apply only when gas is connected.
+
+Weather predictions and historical temperatures are used where available. Missing dates use illustrative UK monthly means. Grid generation is contextual and does not alter fixed tariff prices. This is an approximate model, not a meter-level or validated billing prediction. It does not model time-of-use tariffs, export payments or tariff changes.
+
+## Grid handling
+
+The current /generation endpoint returns a data object. The code also accepts an array for the historical fallback. If the current endpoint fails, it requests the preceding 24 hours and selects the latest valid record. If both fail, the results show a retry button without inventing grid data. Grid data is national for Great Britain.
+
+## Sources
 
 - https://open-meteo.com/en/docs
 - https://open-meteo.com/en/docs/geocoding-api
 - https://open-meteo.com/en/docs/historical-weather-api
 - https://api.carbonintensity.org.uk/
 
-Check provider terms before commercial use. The GB grid endpoint is specific to Great Britain.
+Check provider terms before commercial use.
