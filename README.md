@@ -1,21 +1,39 @@
-# Sun Solutions V3.2
+# Sun Solutions V5 · Home Studio Beta
 
-## Publish
+## Upload to GitHub Pages
 
-Extract the ZIP and replace index.html in your GitHub Pages publishing folder. Commit the change. The README is optional. All website code is in index.html.
+Extract the ZIP first. Upload the files inside it to the same folder as your existing index.html, replacing matching files. Keep the filenames and folder structure unchanged. Do not upload the ZIP as the website. Wait for GitHub Pages to publish, then refresh the site.
 
-## Weather outlook
+## Home Studio
 
-The dashboard shows the next 16 days of available Open-Meteo forecast temperatures, the estimated average for the next calendar month and a local seasonal baseline. The baseline averages matching calendar days from up to five previous years of Open-Meteo historical data. The chart distinguishes forecast days, estimated days and the historical baseline.
+Open Home Studio from the dashboard navigation. Select a space tile to add it, or drag a tile onto the floor plan. Drag an existing space to move it. Select a space to edit its size, thermostat and heating hours. Ground and Upper switch floors. Keyboard users can focus a space and move it with arrow keys. Undo reverses layout changes.
 
-The monthly estimate uses forecast temperatures first, then the local historical average for each missing day. If history is unavailable, it uses the illustrative UK monthly average. The heating calculation and thermostat scenario use the same temperatures. Seasonal averages are historical context, not a long-range weather prediction.
+Try a boiler, service, solar, air-source heat pump or EV charger. Each card includes a fact, guidance link and editable assumptions. The scene shows selected equipment. The scenario panel combines changes and displays annual net savings, upfront cost, simple payback and net savings over 5, 10 and 20 years.
 
-## Session
+Optionally enable Estimate heating from this layout to replace the baseline space-heating share with an annual room estimate using illustrative monthly temperatures. Other usage remains unchanged. This option is exploratory and is off by default.
 
-Home and bill entries, progress and the most recent completed forecast are stored in browser sessionStorage for the tab. Refreshing restores them. The forecast keeps its calculation timestamp. Use Refresh forecast to fetch updated data or Clear session to remove the saved details. A saved result from a previous forecast month returns to the form for recalculation. Browser settings may prevent storage, and browser session restoration may retain tab data after closing.
+Expand Adjust energy baseline to edit usage, rates and existing heating. If you have completed a dashboard forecast, the studio can annualise that bill. A single bill may be unrepresentative of a full year. Enter actual annual figures where possible.
 
-## Data sources and limits
+The studio starts with a sample layout. Saving replaces any earlier room plan in the current tab. Save home layout to store the room plan and existing solar self-use in the current browser tab. The optional room heating model applies to the dashboard only when the heating systems match and the bill has enough heating degree days for scaling. Upgrade experiments remain separate from the forecast. Clear session on the dashboard removes the saved session and studio scenario.
 
-Open-Meteo supplies forecasts, historical temperatures and town search. NESO supplies the GB generation mix. The site sends coordinates and relevant dates to Open-Meteo. Grid data is informational for fixed tariffs. EPC weighting and heating shares are illustrative. Forecasts are planning estimates.
+## Calculation notes
 
-For a local preview, run python -m http.server 8000 in this folder and open http://localhost:8000.
+All starting costs, performance values, generation and charging assumptions are editable examples. They are not live quotes or guaranteed savings.
+
+The baseline uses annual grid electricity and gas multiplied by unit rates. Standing charges are assumed unchanged and excluded from comparisons. Existing space-heating input is the selected share of the relevant fuel. Useful heat equals that input multiplied by the existing boiler efficiency or heat pump seasonal factor. A new boiler or service changes gas input for the same useful heat. An air-source heat pump divides useful heat by its seasonal factor. Boiler, service and heat pump options are mutually exclusive. Service efficiency uplift defaults to zero and its cost is annual.
+
+Solar self-use is annual generation times the entered self-use share, capped at electricity demand. Export income is excluded. EV charging adds electricity at home and separately counts avoided public charging costs. The net saving includes these avoided costs and subtracts annual service costs. Simple payback is upfront cost divided by positive annual net savings. Multi-year figures use constant rates and usage and subtract upfront costs once. Grants, finance, degradation and other maintenance are excluded.
+
+The room model estimates useful heat from floor area, an illustrative EPC-based heat-loss factor, positive indoor-to-outdoor temperature difference and heating hours. It excludes stairs, detailed wall geometry, ventilation and heat gains. Room positions are visual only. Weather comes from the saved dashboard forecast where available, with illustrative monthly temperatures for gaps. This is not an EPC assessment or installation design.
+
+## Files
+
+- index.html — forecast dashboard and existing weather/grid data integrations
+- energy-engine.js — shared room and energy calculations
+- home-builder.html — Home Studio page
+- home-builder.js — interactive scene and controls
+- studio.css — studio styling
+- upgrade-engine.js — upgrade comparison calculations
+
+The website runs as static files. Weather, geocoding and GB grid data require internet access to their respective public APIs. The studio calculations run in the browser. Session storage is limited to the current tab and may be unavailable in private or restricted browser settings.
+

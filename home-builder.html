@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff8ed">
+<title>Home Studio Beta | Sun Solutions</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="energy-engine.js"></script><script defer src="upgrade-engine.js"></script><script defer src="home-builder.js"></script>
+</head>
+<body>
+<header><div class="shell nav"><a class="brand" href="index.html#builder"><span class="sun">☀</span> Sun Solutions</a><nav><a href="index.html#builder">Forecast dashboard</a><span class="badge">Home Studio · Beta</span></nav></div></header>
+<main class="shell">
+<section class="intro"><div><span class="eyebrow">Sun Solutions Lab</span><h1>Home Studio</h1><p>Design your home, try upgrades and see how your energy costs could change.</p></div><div class="intro-sun" aria-hidden="true">☀</div></section>
+<div class="studio-layout">
+<section class="card scene-card">
+<div class="section-head"><div><span class="eyebrow">01 · Design</span><h2>Your interactive home</h2></div><div class="floors" aria-label="Choose floor"><button id="ground" class="active" aria-pressed="true">Ground</button><button id="upper" aria-pressed="false">Upper</button></div></div>
+<p class="muted">Drag a room onto the grid or select a tile to add it. Move rooms by dragging them. Each square is 1 metre.</p>
+<div class="scene"><svg id="scene" viewBox="0 0 920 530" role="group" aria-label="Interactive isometric floor plan"></svg></div>
+<div class="layout-metrics"><div><span>Heated layout</span><b id="layoutArea">—</b></div><div><span>Next month’s useful heat</span><b id="layoutHeat">—</b></div><div><span>Estimated heat loss</span><b id="layoutLoss">—</b></div></div>
+<div id="sceneStatus" class="status" role="status"></div>
+<div class="palette" id="palette" aria-label="Room types"></div>
+<div class="editor" id="editor"><div class="section-head"><h3>Selected space</h3><button id="remove" class="quiet">Remove</button></div>
+<div class="fields"><label>Name<input id="name" maxlength="30"></label><label>Type<select id="type"></select></label>
+<label>Width (m)<input id="width" type="number" min="1" max="6" step="1"></label><label>Depth (m)<input id="depth" type="number" min="1" max="6" step="1"></label>
+<label>Thermostat (°C)<input id="temp" type="number" min="12" max="30" step=".5"></label><label>Heating hours/day<input id="hours" type="number" min="0" max="24" step=".5"></label></div><p id="roomFact" class="fact"></p></div>
+<div class="section-head bottom"><span id="areaSummary" class="muted"></span><button id="undo" class="quiet">Undo layout change</button></div>
+</section>
+<aside class="card summary"><span class="eyebrow">Live scenario</span><h2>Upgrade impact</h2><div class="hero-number"><span>Estimated net annual saving</span><strong id="net">£0</strong><small id="netNote"></small></div>
+<div class="summary-grid"><div><span>Upfront cost</span><strong id="upfront"></strong></div><div><span>Simple payback</span><strong id="payback"></strong></div></div>
+<div class="summary-line"><span>Home energy bill change</span><b id="billChange"></b></div>
+<div class="summary-line"><span>Avoided public charging</span><b id="avoided"></b></div>
+<div class="summary-line"><span>Annual service cost</span><b id="recurring"></b></div>
+<div class="horizons" id="horizons" aria-label="Net savings after upfront costs"></div>
+<label class="check"><input id="layoutHeatToggle" type="checkbox"> Estimate heating from this layout</label>
+<p class="muted" id="heatModeNote">Uses the heating share entered in the energy baseline.</p>
+<p class="muted">Illustrative estimates using your inputs. Payback excludes financing, grants, maintenance beyond the selected service, and future price changes.</p>
+<details><summary>Adjust energy baseline</summary><p class="muted" id="baselineNote"></p><button id="importBill" class="quiet">Use latest forecast bill</button><div class="fields" id="baselineFields"></div></details>
+</aside>
+</div>
+<section class="card catalogue"><div class="section-head"><div><span class="eyebrow">02 · Experiment</span><h2>Try an upgrade</h2></div><button id="resetUpgrades" class="quiet">Clear upgrades</button></div>
+<p class="muted">Switch changes on and off. Open each card to adjust costs and assumptions. The total recalculates as upgrades interact.</p>
+<div id="catalogue" class="catalogue-grid"></div>
+</section>
+<section class="card finish"><div><span class="eyebrow">03 · Forecast</span><h2>Use your home layout</h2><p class="muted">Optionally use room temperatures and dimensions in the monthly forecast. Upgrade experiments remain in Home Studio.</p></div>
+<div><label>Existing solar used at home next month (kWh)<input id="existingSolar" type="number" min="0" max="100000" step="any" value="0"></label><label class="check"><input id="useLayout" type="checkbox"> Use room heating model in forecast</label><button id="save" class="primary">Save home layout</button><p id="saveStatus" class="status" role="status"></p><a href="index.html#builder">Return to forecast →</a></div></section>
+<section class="card explanation"><span class="eyebrow">Behind the numbers</span><h2>How estimates work</h2><details><summary>Heating and upgrade assumptions</summary>
+<p>Layout heat estimates use next month’s saved daily weather or illustrative monthly temperatures. Room heating uses floor area, an illustrative EPC heat-loss factor, thermostat, outdoor temperature and heating hours. Stairs are excluded. The estimate ignores wall geometry, ventilation and internal or solar gains.</p>
+<p>Upgrade comparisons use annual baseline energy and tariffs. Useful heat is estimated from the selected heating share and existing system efficiency. A new boiler or service changes gas input. A heat pump supplies the same heat using the entered seasonal performance factor. These heating options are mutually exclusive.</p>
+<p>Solar offsets imported electricity up to the entered self-use share. Exports receive no credit. EV charging adds home electricity and counts avoided public charging separately. Simple payback divides upfront cost by net annual savings when positive. Figures are illustrative, not quotes or guarantees.</p>
+</details><p class="muted">For installation decisions, obtain a site survey and current quotes. Sources for general guidance <a href="https://energysavingtrust.org.uk/" target="_blank" rel="noopener">Energy Saving Trust</a> and <a href="https://www.ofgem.gov.uk/" target="_blank" rel="noopener">Ofgem</a>.</p></section>
+</main><footer class="shell">Sun Solutions · Home Studio Beta</footer>
+</body></html>
+

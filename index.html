@@ -63,6 +63,7 @@ body:has(#resultView:not([hidden])) .hero{display:none}
 .session-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.session-tools button{min-height:34px;padding:7px 11px;font-size:.82rem}
 @media(max-width:850px){.nav .session-tools .tag{display:none}}
 @media print{.session-tools{display:none!important}}
+.beta-tag{font-size:.68rem;background:#f8d799;color:#76320f;border-radius:12px;padding:3px 6px;vertical-align:middle}.source-card{margin:0 0 16px}.source-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.link-small{display:inline-block;text-decoration:none;padding:7px 11px;font-size:.85rem}.source-stack{height:22px;display:flex;overflow:hidden;border-radius:20px;background:#eadbc4;margin:16px 0 10px}.source-stack i{display:block;height:100%}.source-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}.source-item{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff8ec}.source-item b,.source-item span{display:block}.source-item b{color:var(--deep)}.source-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.source-card h3{margin:3px 0 6px}.source-card p{margin:8px 0}
 </style>
 </head>
 <body>
@@ -71,7 +72,7 @@ body:has(#resultView:not([hidden])) .hero{display:none}
 <a class="brand" href="#builder" aria-label="Sun Solutions home">
 <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#f8c36a"/><g stroke="#a6421d" stroke-width="2.3" stroke-linecap="round"><path d="M24 5v5m0 28v5M5 24h5m28 0h5M10 10l4 4m20 20 4 4M10 38l4-4m20-20 4-4"/></g><circle cx="24" cy="24" r="10" fill="#a6421d"/><path d="M16 27q8-8 16 0" fill="none" stroke="#ffe6b7" stroke-width="2"/></svg>
 Sun Solutions</a>
-<nav class="links" aria-label="Main navigation"><a href="#builder">Forecast builder</a><a href="#method">Our method</a><a href="#sources">Data sources</a></nav>
+<nav class="links" aria-label="Main navigation"><a href="#builder">Forecast builder</a><a href="home-builder.html">Home Studio <span class="beta-tag">Beta</span></a><a href="#method">Our method</a><a href="#sources">Data sources</a></nav>
 <div class="session-tools"><span id="sessionStatus" class="tag">Session only</span><button id="clearSession" class="secondary" type="button">Clear session</button></div>
 </div>
 </header>
@@ -150,6 +151,12 @@ Sun Solutions</a>
   <p id="tempCoverage" class="hint"></p>
  </section>
 </div>
+<section class="dash-card source-card" aria-label="Household energy sources">
+ <div class="source-head"><div><div class="eyebrow">Household energy</div><h3>Where your energy comes from</h3></div><a class="secondary link-small" href="home-builder.html">Home Studio · Beta</a></div>
+ <p class="hint">Estimated energy used in the home, measured in kWh. Grid electricity and gas come from the bill-based forecast. Solar is self-used generation entered in the home builder.</p>
+ <div class="source-stack" id="sourceStack" role="img" aria-label="Household energy sources"></div>
+ <div class="source-list" id="sourceList"></div><p id="sourceNote" class="hint"></p>
+</section>
 <section class="dash-card weather-card" aria-label="Weather outlook">
  <div class="eyebrow">Local weather</div><h3>Weather outlook</h3>
  <div class="weather-stats">
@@ -205,10 +212,11 @@ Sun Solutions</a>
 <div class="mini"><b>GB generation mix</b><p>National Energy System Operator Carbon Intensity API.</p><a href="https://api.carbonintensity.org.uk/" target="_blank" rel="noopener">NESO API documentation ↗</a></div>
 <div class="mini"><b>Town search</b><p>Open-Meteo geocoding, with a built-in list of UK towns.</p><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Geocoding documentation ↗</a></div>
 <div class="mini"><b>Your inputs</b><p>Home details, rates and bill usage are temporarily saved in this tab. Use Clear session to remove them.</p></div>
-<div class="mini"><b>EPC ratings</b><p>Government guidance explains the A–G energy efficiency scale.</p><a href="https://www.gov.uk/government/publications/energy-performance-certificates-for-the-construction-sale-and-let-of-dwellings/a-guide-to-energy-performance-certificates-for-the-marketing-sale-and-let-of-dwellings" target="_blank" rel="noopener">EPC guidance ↗</a></div><div class="mini"><b>Tariff terminology</b><p>Ofgem explains unit rates and daily standing charges.</p><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-and-standing-charges-explained" target="_blank" rel="noopener">Ofgem guide ↗</a></div><div class="mini"><b>Temperature fallback</b><p>Illustrative UK monthly means fill gaps when daily weather is unavailable.</p></div>
+<div class="mini"><b>EPC ratings</b><p>Government guidance explains the A–G energy efficiency scale.</p><a href="https://www.gov.uk/government/publications/energy-performance-certificates-for-the-construction-sale-and-let-of-dwellings/a-guide-to-energy-performance-certificates-for-the-marketing-sale-and-let-of-dwellings" target="_blank" rel="noopener">EPC guidance ↗</a></div><div class="mini"><b>Tariff terminology</b><p>Ofgem explains unit rates and daily standing charges.</p><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-and-standing-charges-explained" target="_blank" rel="noopener">Ofgem guide ↗</a></div><div class="mini"><b>Household sources</b><p>Grid electricity and gas use the monthly forecast. Self-used solar is an optional home-builder input. Exports are excluded.</p></div><div class="mini"><b>Temperature fallback</b><p>Illustrative UK monthly means fill gaps when daily weather is unavailable.</p></div>
 </div></section>
 </main>
 <footer class="footer"><div class="wrap"><span>Sun Solutions · Home energy planner</span><span>Planning estimates for Great Britain</span></div></footer>
+<script src="energy-engine.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -415,7 +423,7 @@ function animateForecast(){
   const timer=setInterval(()=>{if(tick()===100){clearInterval(timer);resolve();}},100);
  });
 }
-function model(p,temps,seasonal=new Map()){
+function model(p,temps,seasonal=new Map(),plan=null){
  const m=month(), bill=days(p.start,p.end)+1, base=Math.min(18,p.thermostat-2);
  function degree(start,count){
   let h=0,live=0;
@@ -434,15 +442,20 @@ function model(p,temps,seasonal=new Map()){
  const use={electric:p.eu/bill*m.n,gas:p.gu/bill*m.n};
  const scale=!!fuel&&b.h/bill>=.5;
  const ratio=scale?(f.h/m.n)/(b.h/bill):1;
- let heat=0,other=0;
+ let heat=0,other=0,roomModel=null;
  if(scale){
   const daily=(fuel==="gas"?p.gu:p.eu)/bill;
   other=daily*(1-share)*m.n;heat=daily*share*m.n*ratio;
+  if(plan&&SunEnergy.validPlan(plan)&&plan.month===m.start&&plan.useForForecast&&plan.system===p.mode){
+   const outdoor=SunEnergy.outsideSeries(m.start,m.n,{temps:[...temps],seasonal:[...seasonal]});
+   roomModel=SunEnergy.estimateRooms(plan,outdoor);
+   if(roomModel)heat=roomModel.input;
+  }
   use[fuel]=other+heat;
  }
  const eCost=(use.electric*p.er+m.n*p.es)/100;
  const gCost=p.gas?(use.gas*p.gr+m.n*p.gs)/100:0;
- return {...m,bill,base,b,f,fuel,share,scale,ratio,heat,other,use,eCost,gCost,total:eCost+gCost};
+ return {...m,bill,base,b,f,fuel,share,scale,ratio,heat,other,roomModel,use,eCost,gCost,total:eCost+gCost};
 }
 function drawGrid(r){
  cachedGrid=r; if(sessionReady&&currentView==="result")saveSession();
@@ -524,12 +537,17 @@ function drawScenario(){
   h+=Math.max(0,base-temperatureFor(d,temps,seasonal));
  }
  const rate=f.fuel==="gas"?p.gr:p.er;
- const delta=f.heat*(h/f.f.h-1)*rate/100;
+ let delta;
+ if(f.roomModel&&lastResult.plan){
+  const outdoor=SunEnergy.outsideSeries(f.start,f.n,{temps:[...temps],seasonal:[...seasonal]});
+  const changed=SunEnergy.estimateRooms(lastResult.plan,outdoor,target-p.thermostat);
+  delta=changed?(changed.input-f.heat)*rate/100:0;
+ }else delta=f.heat*(h/f.f.h-1)*rate/100;
  $("scenarioCost").textContent=gbp(Math.max(0,f.total+delta));
  $("scenarioDelta").textContent=Math.abs(delta)<.01?"Same as forecast":gbp(Math.abs(delta))+(delta<0?" lower":" higher")+" than forecast";
 }
 function setupScenario(p,f){
- const available=f.scale&&f.heat>0&&f.f.h>0;
+ const available=f.scale&&f.heat>0&&(f.roomModel||f.f.h>0);
  $("scenarioControls").hidden=!available;
  $("scenarioNote").textContent=available
   ?"Illustrative sensitivity only. The model shifts the heating base by the thermostat change and holds other usage and rates fixed."
@@ -620,7 +638,7 @@ function display(p,f){
  drawTemperature(f,lastResult.temps,lastResult.seasonal);
  const live=f.f.live, hist=f.b.live;
  $("dataNotice").textContent="Weather coverage · "+live+"/"+f.n+" forecast days and "+hist+"/"+f.bill+" bill days from Open-Meteo. Missing forecast days use local historical averages where available, then illustrative UK temperatures.";
- chartMode="cost";chartIndex=0;drawChart();drawTips(p,f);setupScenario(p,f);
+ chartMode="cost";chartIndex=0;drawChart();drawTips(p,f);setupScenario(p,f);drawSources(f,lastResult.plan);
  const mode={gas:"gas boiler",electric:"electric heating",heatpump:"heat pump",none:"no space heating"}[p.mode];
  $("story").textContent="Your "+fmt(p.area)+" m² home in "+p.name+" uses "+(p.mode==="gas"?"a gas boiler":mode)+
   " with "+(p.epc==="unknown"?"an unknown EPC rating":"EPC rating "+p.epc)+". We combined these settings with your "+f.bill+"-day bill and local temperatures.";
@@ -628,7 +646,9 @@ function display(p,f){
   "Daily baseline: "+fmt(p.eu/f.bill,2)+" kWh electricity and "+fmt(p.gu/f.bill,2)+" kWh gas.",
   "Heating base: "+fmt(f.base)+"°C. We sum max(0, base − daily outdoor temperature). Bill period: "+fmt(f.b.h)+" degree days; forecast: "+fmt(f.f.h)+" degree days."
  ];
- if(f.scale){
+ if(f.roomModel){
+  steps.push("The saved room model estimates "+fmt(f.heat)+" kWh of heating input. We add this to "+fmt(f.other)+" kWh of estimated non-heating use on that fuel.");
+ }else if(f.scale){
   steps.push("Estimated heating share: "+fmt(f.share*100)+"%. This uses your heating hours, EPC rating, floor area and system. The share is capped at 80%.");
   steps.push("The forecast-to-bill daily degree-day ratio is "+fmt(f.ratio,2)+"×. Estimated heating is "+fmt(f.heat)+" kWh and other usage on that fuel is "+fmt(f.other)+" kWh.");
  }else steps.push("We retained daily averages because there is no space heating or the bill period has too few degree days for reliable scaling.");
@@ -657,7 +677,8 @@ $("energyForm").addEventListener("submit",async e=>{
  $("loadingStatus").textContent="Applying your home settings…";
  const temps=wr.status==="fulfilled"?wr.value:new Map();
  const seasonal=sr.status==="fulfilled"?sr.value:new Map();
- const f=model(p,temps,seasonal);lastResult={p,f,temps,seasonal,calculatedAt:new Date().toISOString()};
+ const plan=readHomePlan();
+ const f=model(p,temps,seasonal,plan);lastResult={p,f,temps,seasonal,plan,calculatedAt:new Date().toISOString()};
  display(p,f);
  if(version===gridVersion)drawGrid(gr.status==="fulfilled"?gr.value:null);
  view("result");$("resultTitle").setAttribute("tabindex","-1");$("resultTitle").focus({preventScroll:true});
@@ -674,6 +695,7 @@ $("download").onclick=()=>{
  const rows=[["Sun Solutions forecast",f.start],["Location",p.name],["Days",f.n],
  ["Electricity kWh",f.use.electric.toFixed(2)],["Gas kWh",f.use.gas.toFixed(2)],
  ["Electricity GBP",f.eCost.toFixed(2)],["Gas GBP",f.gCost.toFixed(2)],["Total GBP",f.total.toFixed(2)],
+ ...SunEnergy.energyMix(f.use.electric,f.use.gas,lastResult.plan?lastResult.plan.solar:0).items.map(x=>[x.label+" kWh",x.kwh.toFixed(2)]),
  ["Average temperature Celsius",temperatureSeries(f,lastResult.temps,lastResult.seasonal).mean.toFixed(1)],["Forecast weather days",f.f.live],["Historical weather days",f.b.live],
  ["Note","Planning estimate; missing forecast days use local historical averages, then illustrative UK monthly means"]];
  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
@@ -682,6 +704,25 @@ $("download").onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 $("homeStep").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName!=="BUTTON"&&e.target.tagName!=="SELECT"){e.preventDefault();$("next").click();}});
+function readHomePlan(){
+ try{const p=SunEnergy.read(sessionStorage,SunEnergy.planKey);return SunEnergy.validPlan(p)&&p.month===month().start?p:null;}catch{return null;}
+}
+function drawSources(f,plan){
+ const solar=plan?plan.solar:0,mix=SunEnergy.energyMix(f.use.electric,f.use.gas,solar);
+ const bars=[],rows=[];
+ for(const item of mix.items){
+  const bar=el("i");bar.style.width=item.percent+"%";bar.style.background=item.color;bars.push(bar);
+  const row=el("div","source-item"),label=el("span","hint"),dot=el("i","source-dot");dot.style.background=item.color;
+  label.append(dot,document.createTextNode(item.label));
+  row.append(label,el("b","",mix.total?fmt(item.percent)+"%":"—"),el("span","hint",fmt(item.kwh)+" kWh"));rows.push(row);
+ }
+ $("sourceStack").replaceChildren(...bars);
+ $("sourceStack").setAttribute("aria-label",mix.items.map(x=>x.label+" "+fmt(x.percent)+" percent").join(", "));
+ $("sourceList").replaceChildren(...rows);
+ $("sourceNote").textContent=(plan?"Solar input from the saved home plan. ":"No solar self-use entered. Add it in the Beta home builder if applicable. ")+
+  (f.roomModel?"Room heating model applied. ":"Bill-based heating model used. ")+
+  "Shares use estimated delivered energy. Electricity means purchased grid imports. Solar is self-consumed energy only. Grid generation mix is shown separately.";
+}
 const sessionKey="sun-solutions-v32-session";
 const fieldIds=["town","area","epc","heating","thermostat","hours","gasConnected","tariffMode","start","end","eUse","eRate","eStanding","eTotal","gUse","gRate","gStanding","gTotal"];
 let sessionReady=false,currentView="form",cachedGrid=null;
@@ -715,8 +756,8 @@ function restoreSession(){
  updateGas();switchStep(data.step===2?2:1);
  const r=data.result;
  if(r&&r.month===month().start&&r.p&&Array.isArray(r.temps)&&Array.isArray(r.seasonal)&&Number.isFinite(Date.parse(r.calculatedAt))){
-  const temps=new Map(r.temps),seasonal=new Map(r.seasonal),f=model(r.p,temps,seasonal);
-  lastResult={p:r.p,f,temps,seasonal,calculatedAt:r.calculatedAt};
+  const temps=new Map(r.temps),seasonal=new Map(r.seasonal),plan=readHomePlan(),f=model(r.p,temps,seasonal,plan);
+  lastResult={p:r.p,f,temps,seasonal,plan,calculatedAt:r.calculatedAt};
   cachedGrid=r.grid||null;
   display(r.p,f);drawGrid(cachedGrid);view("result");
  }else view("form");
@@ -726,9 +767,9 @@ $("energyForm").addEventListener("input",saveSession);
 $("energyForm").addEventListener("change",saveSession);
 $("refreshForecast").onclick=()=>{switchStep(2);$("energyForm").requestSubmit();};
 $("clearSession").onclick=()=>{
- if(!window.confirm("Clear the home details and forecast saved in this tab?"))return;
+ if(!window.confirm("Clear the home details, forecast and Beta home plan saved in this tab?"))return;
  sessionReady=false;
- try{sessionStorage.removeItem(sessionKey);}catch{}
+ try{sessionStorage.removeItem(sessionKey);SunEnergy.remove(sessionStorage,SunEnergy.planKey);SunEnergy.remove(sessionStorage,SunEnergy.draftKey);SunEnergy.remove(sessionStorage,"sun-solutions-studio-v1");}catch{}
  $("energyForm").reset();selected=null;lastResult=null;cachedGrid=null;
  $("start").value=add(today(),-30);$("end").value=add(today(),-1);
  $("townStatus").textContent="Choose a UK town or search for another location.";
