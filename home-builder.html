@@ -6,13 +6,15 @@
 <title>Home Studio Beta | Sun Solutions</title>
 <link rel="stylesheet" href="studio.css">
 <script defer src="energy-engine.js"></script><script defer src="upgrade-engine.js"></script><script defer src="home-builder.js"></script>
-</head>
+<link rel="stylesheet" href="premium.css">
+<script defer src="site.js"></script>
+<link rel="icon" type="image/svg+xml" href="sun-mark.svg"></head>
 <body>
-<header><div class="shell nav"><a class="brand" href="index.html#builder"><span class="sun">☀</span> Sun Solutions</a><nav><a href="index.html#builder">Forecast dashboard</a><span class="badge">Home Studio · Beta</span></nav></div></header>
+<header class="site-header"><div class="site-bar"><a class="site-brand" href="index.html#builder" aria-label="Sun Solutions home"><svg class="brand-mark" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#f5d394"/><g class="sun-rays" stroke="#8c481f" stroke-width="2" stroke-linecap="round"><path d="M26 4v6m0 32v6M4 26h6m32 0h6M10 10l5 5m22 22 5 5M10 42l5-5m22-22 5-5"/></g><circle cx="26" cy="26" r="12" fill="#a34f22"/><path d="M17 29q9-10 18 0" fill="none" stroke="#ffe8b9" stroke-width="2.5" stroke-linecap="round"/></svg><span>Sun Solutions<small>HOME ENERGY</small></span></a><nav class="site-nav" aria-label="Main navigation"><a href="index.html#builder">Forecast</a><a href="home-builder.html">Home Studio <span>Beta</span></a><a href="index.html#method">Method</a></nav><div class="site-search"><label class="visually-hidden" for="siteQuery">Search Sun Solutions</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="siteQuery" type="search" placeholder="Search the site…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchResults"><kbd>/</kbd><div id="searchResults" class="search-results" role="listbox" hidden></div><span id="searchStatus" class="visually-hidden" aria-live="polite"></span></div></div></header>
 <main class="shell">
 <section class="intro"><div><span class="eyebrow">Sun Solutions Lab</span><h1>Home Studio</h1><p>Design your home, try upgrades and see how your energy costs could change.</p></div><div class="intro-sun" aria-hidden="true">☀</div></section>
 <div class="studio-layout">
-<section class="card scene-card">
+<section class="card scene-card" id="design">
 <div class="section-head"><div><span class="eyebrow">01 · Design</span><h2>Your interactive home</h2></div><div class="floors" aria-label="Choose floor"><button id="ground" class="active" aria-pressed="true">Ground</button><button id="upper" aria-pressed="false">Upper</button></div></div>
 <p class="muted">Drag a room onto the grid or select a tile to add it. Move rooms by dragging them. Each square is 1 metre.</p>
 <div class="scene"><svg id="scene" viewBox="0 0 920 530" role="group" aria-label="Interactive isometric floor plan"></svg></div>
@@ -37,17 +39,18 @@
 <details><summary>Adjust energy baseline</summary><p class="muted" id="baselineNote"></p><button id="importBill" class="quiet">Use latest forecast bill</button><div class="fields" id="baselineFields"></div></details>
 </aside>
 </div>
-<section class="card catalogue"><div class="section-head"><div><span class="eyebrow">02 · Experiment</span><h2>Try an upgrade</h2></div><button id="resetUpgrades" class="quiet">Clear upgrades</button></div>
+<section class="card catalogue" id="upgrades"><div class="section-head"><div><span class="eyebrow">02 · Experiment</span><h2>Try an upgrade</h2></div><button id="resetUpgrades" class="quiet">Clear upgrades</button></div>
 <p class="muted">Switch changes on and off. Open each card to adjust costs and assumptions. The total recalculates as upgrades interact.</p>
 <div id="catalogue" class="catalogue-grid"></div>
 </section>
-<section class="card finish"><div><span class="eyebrow">03 · Forecast</span><h2>Use your home layout</h2><p class="muted">Optionally use room temperatures and dimensions in the monthly forecast. Upgrade experiments remain in Home Studio.</p></div>
+<section class="card finish" id="layout-forecast"><div><span class="eyebrow">03 · Forecast</span><h2>Use your home layout</h2><p class="muted">Optionally use room temperatures and dimensions in the monthly forecast. Upgrade experiments remain in Home Studio.</p></div>
 <div><label>Existing solar used at home next month (kWh)<input id="existingSolar" type="number" min="0" max="100000" step="any" value="0"></label><label class="check"><input id="useLayout" type="checkbox"> Use room heating model in forecast</label><button id="save" class="primary">Save home layout</button><p id="saveStatus" class="status" role="status"></p><a href="index.html#builder">Return to forecast →</a></div></section>
-<section class="card explanation"><span class="eyebrow">Behind the numbers</span><h2>How estimates work</h2><details><summary>Heating and upgrade assumptions</summary>
+<section class="card explanation" id="studio-method"><span class="eyebrow">Behind the numbers</span><h2>How estimates work</h2><details><summary>Heating and upgrade assumptions</summary>
 <p>Layout heat estimates use next month’s saved daily weather or illustrative monthly temperatures. Room heating uses floor area, an illustrative EPC heat-loss factor, thermostat, outdoor temperature and heating hours. Stairs are excluded. The estimate ignores wall geometry, ventilation and internal or solar gains.</p>
 <p>Upgrade comparisons use annual baseline energy and tariffs. Useful heat is estimated from the selected heating share and existing system efficiency. A new boiler or service changes gas input. A heat pump supplies the same heat using the entered seasonal performance factor. These heating options are mutually exclusive.</p>
 <p>Solar offsets imported electricity up to the entered self-use share. Exports receive no credit. EV charging adds home electricity and counts avoided public charging separately. Simple payback divides upfront cost by net annual savings when positive. Figures are illustrative, not quotes or guarantees.</p>
 </details><p class="muted">For installation decisions, obtain a site survey and current quotes. Sources for general guidance <a href="https://energysavingtrust.org.uk/" target="_blank" rel="noopener">Energy Saving Trust</a> and <a href="https://www.ofgem.gov.uk/" target="_blank" rel="noopener">Ofgem</a>.</p></section>
-</main><footer class="shell">Sun Solutions · Home Studio Beta</footer>
+</main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="index.html#builder">Sun Solutions</a><p>Home energy insights for Great Britain.</p></div><div class="footer-links"><a href="legal.html#terms">Terms &amp; Conditions</a><a href="legal.html#acceptable-use">Acceptable Use</a><a href="legal.html#privacy">Privacy Policy</a><button type="button" data-clear-local>Clear saved data</button></div><p class="footer-note" >Details are saved temporarily in this browser tab.</p></div></footer>
 </body></html>
+
 

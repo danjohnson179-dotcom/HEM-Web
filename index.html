@@ -65,17 +65,11 @@ body:has(#resultView:not([hidden])) .hero{display:none}
 @media print{.session-tools{display:none!important}}
 .beta-tag{font-size:.68rem;background:#f8d799;color:#76320f;border-radius:12px;padding:3px 6px;vertical-align:middle}.source-card{margin:0 0 16px}.source-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.link-small{display:inline-block;text-decoration:none;padding:7px 11px;font-size:.85rem}.source-stack{height:22px;display:flex;overflow:hidden;border-radius:20px;background:#eadbc4;margin:16px 0 10px}.source-stack i{display:block;height:100%}.source-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}.source-item{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff8ec}.source-item b,.source-item span{display:block}.source-item b{color:var(--deep)}.source-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.source-card h3{margin:3px 0 6px}.source-card p{margin:8px 0}
 </style>
-</head>
+<link rel="stylesheet" href="premium.css">
+<script defer src="site.js"></script>
+<link rel="icon" type="image/svg+xml" href="sun-mark.svg"></head>
 <body>
-<header>
-<div class="wrap nav">
-<a class="brand" href="#builder" aria-label="Sun Solutions home">
-<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#f8c36a"/><g stroke="#a6421d" stroke-width="2.3" stroke-linecap="round"><path d="M24 5v5m0 28v5M5 24h5m28 0h5M10 10l4 4m20 20 4 4M10 38l4-4m20-20 4-4"/></g><circle cx="24" cy="24" r="10" fill="#a6421d"/><path d="M16 27q8-8 16 0" fill="none" stroke="#ffe6b7" stroke-width="2"/></svg>
-Sun Solutions</a>
-<nav class="links" aria-label="Main navigation"><a href="#builder">Forecast builder</a><a href="home-builder.html">Home Studio <span class="beta-tag">Beta</span></a><a href="#method">Our method</a><a href="#sources">Data sources</a></nav>
-<div class="session-tools"><span id="sessionStatus" class="tag">Session only</span><button id="clearSession" class="secondary" type="button">Clear session</button></div>
-</div>
-</header>
+<header class="site-header"><div class="site-bar"><a class="site-brand" href="index.html#builder" aria-label="Sun Solutions home"><svg class="brand-mark" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#f5d394"/><g class="sun-rays" stroke="#8c481f" stroke-width="2" stroke-linecap="round"><path d="M26 4v6m0 32v6M4 26h6m32 0h6M10 10l5 5m22 22 5 5M10 42l5-5m22-22 5-5"/></g><circle cx="26" cy="26" r="12" fill="#a34f22"/><path d="M17 29q9-10 18 0" fill="none" stroke="#ffe8b9" stroke-width="2.5" stroke-linecap="round"/></svg><span>Sun Solutions<small>HOME ENERGY</small></span></a><nav class="site-nav" aria-label="Main navigation"><a href="index.html#builder">Forecast</a><a href="home-builder.html">Home Studio <span>Beta</span></a><a href="index.html#method">Method</a></nav><div class="site-search"><label class="visually-hidden" for="siteQuery">Search Sun Solutions</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="siteQuery" type="search" placeholder="Search the site…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchResults"><kbd>/</kbd><div id="searchResults" class="search-results" role="listbox" hidden></div><span id="searchStatus" class="visually-hidden" aria-live="polite"></span></div></div></header>
 <noscript><p style="padding:16px;background:#fce5c6">Sun Solutions needs JavaScript to calculate forecasts. Enable JavaScript in your browser and reload this page.</p></noscript>
 <main class="wrap">
 <section class="hero" aria-labelledby="heroTitle">
@@ -211,11 +205,11 @@ Sun Solutions</a>
 <div class="mini"><b>Historical weather</b><p>Open-Meteo historical temperatures where available.</p><a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Archive documentation ↗</a></div>
 <div class="mini"><b>GB generation mix</b><p>National Energy System Operator Carbon Intensity API.</p><a href="https://api.carbonintensity.org.uk/" target="_blank" rel="noopener">NESO API documentation ↗</a></div>
 <div class="mini"><b>Town search</b><p>Open-Meteo geocoding, with a built-in list of UK towns.</p><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Geocoding documentation ↗</a></div>
-<div class="mini"><b>Your inputs</b><p>Home details, rates and bill usage are temporarily saved in this tab. Use Clear session to remove them.</p></div>
+<div class="mini"><b>Your inputs</b><p>Home details, rates and bill usage are temporarily saved in this tab. Use Use Clear saved data in the footer to remove them.</p></div>
 <div class="mini"><b>EPC ratings</b><p>Government guidance explains the A–G energy efficiency scale.</p><a href="https://www.gov.uk/government/publications/energy-performance-certificates-for-the-construction-sale-and-let-of-dwellings/a-guide-to-energy-performance-certificates-for-the-marketing-sale-and-let-of-dwellings" target="_blank" rel="noopener">EPC guidance ↗</a></div><div class="mini"><b>Tariff terminology</b><p>Ofgem explains unit rates and daily standing charges.</p><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-and-standing-charges-explained" target="_blank" rel="noopener">Ofgem guide ↗</a></div><div class="mini"><b>Household sources</b><p>Grid electricity and gas use the monthly forecast. Self-used solar is an optional home-builder input. Exports are excluded.</p></div><div class="mini"><b>Temperature fallback</b><p>Illustrative UK monthly means fill gaps when daily weather is unavailable.</p></div>
 </div></section>
 </main>
-<footer class="footer"><div class="wrap"><span>Sun Solutions · Home energy planner</span><span>Planning estimates for Great Britain</span></div></footer>
+<footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="index.html#builder">Sun Solutions</a><p>Home energy insights for Great Britain.</p></div><div class="footer-links"><a href="legal.html#terms">Terms &amp; Conditions</a><a href="legal.html#acceptable-use">Acceptable Use</a><a href="legal.html#privacy">Privacy Policy</a><button type="button" id="clearSession">Clear saved data</button></div><p class="footer-note" id="localStatus" aria-live="polite">Details are saved temporarily in this browser tab.</p></div></footer>
 <script src="energy-engine.js"></script>
 <script>
 "use strict";
@@ -738,8 +732,8 @@ function saveSession(){
   }
   const data={fields,selected,step:$("billStep").hidden?1:2,result};
   sessionStorage.setItem(sessionKey,JSON.stringify(data));
-  $("sessionStatus").textContent="Saved in this tab";
- }catch{$("sessionStatus").textContent="Session storage unavailable";}
+  $("localStatus").textContent="Details are saved temporarily in this browser tab.";
+ }catch{$("localStatus").textContent="Temporary saving is unavailable in this browser.";}
 }
 function restoreSession(){
  let data=null;
@@ -761,7 +755,7 @@ function restoreSession(){
   cachedGrid=r.grid||null;
   display(r.p,f);drawGrid(cachedGrid);view("result");
  }else view("form");
- sessionReady=true;$("sessionStatus").textContent="Saved in this tab";
+ sessionReady=true;$("localStatus").textContent="Details are saved temporarily in this browser tab.";
 }
 $("energyForm").addEventListener("input",saveSession);
 $("energyForm").addEventListener("change",saveSession);
@@ -769,14 +763,16 @@ $("refreshForecast").onclick=()=>{switchStep(2);$("energyForm").requestSubmit();
 $("clearSession").onclick=()=>{
  if(!window.confirm("Clear the home details, forecast and Beta home plan saved in this tab?"))return;
  sessionReady=false;
- try{sessionStorage.removeItem(sessionKey);SunEnergy.remove(sessionStorage,SunEnergy.planKey);SunEnergy.remove(sessionStorage,SunEnergy.draftKey);SunEnergy.remove(sessionStorage,"sun-solutions-studio-v1");}catch{}
+ try{sessionStorage.removeItem(sessionKey);sessionStorage.removeItem("sun-solutions-agreement-v1");SunEnergy.remove(sessionStorage,SunEnergy.planKey);SunEnergy.remove(sessionStorage,SunEnergy.draftKey);SunEnergy.remove(sessionStorage,"sun-solutions-studio-v1");}catch{}
  $("energyForm").reset();selected=null;lastResult=null;cachedGrid=null;
  $("start").value=add(today(),-30);$("end").value=add(today(),-1);
  $("townStatus").textContent="Choose a UK town or search for another location.";
  $("townChoices").replaceChildren();updateGas();switchStep(1);view("form");
- $("sessionStatus").textContent="Session cleared";sessionReady=true;
+ $("localStatus").textContent="Session cleared";sessionReady=true;
 };
 restoreSession();
 </script>
 </body>
 </html>
+
+
